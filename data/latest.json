@@ -1,18 +1,13 @@
 {
- "runAt": "2026-12-20T23:16:46.469Z",
- "durationMs": 178537,
+ "runAt": "2026-12-20T23:24:49.401Z",
+ "durationMs": 340382,
  "schedule": "Every day at 08:00 IST (02:30 UTC)",
- "doctor": "rules",
- "doctorLog": [
-  "openai/gpt-4.1-mini: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-  "openai/gpt-4o-mini: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-  "openai/gpt-4.1: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
-  "openai/gpt-4o: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
- ],
+ "doctor": "qwen2.5:3b",
+ "doctorLog": [],
  "issues": {
-  "created": 0,
-  "updated": 0,
-  "closed": 2
+  "created": 1,
+  "updated": 7,
+  "closed": 0
  },
  "repo": "shahid0998/site-doctor",
  "results": [
@@ -25,72 +20,72 @@
     "client": true
    },
    "checked": true,
-   "score": 98,
+   "score": 96,
    "status": "stable",
-   "ms": 68406,
+   "ms": 117821,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 84,
-    "loadMs": 3611,
-    "weightKB": 1406,
-    "requests": 154,
+    "ttfbMs": 234,
+    "loadMs": 3261,
+    "weightKB": 2398,
+    "requests": 171,
     "sslDays": 39,
     "sslIssuer": "Google Trust Services",
     "pages": 7,
     "linksChecked": 0,
     "consoleErrors": 0,
     "visualChange": null,
-    "selfMotion": 28.4,
+    "selfMotion": 15.5,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://gowher-solar-panel.vercel.app",
      "status": 200,
-     "loadMs": 3611,
-     "weightKB": 1406,
+     "loadMs": 3261,
+     "weightKB": 2398,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/why-solar",
      "status": 200,
-     "loadMs": 282,
-     "weightKB": 605,
+     "loadMs": 300,
+     "weightKB": 572,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/services",
      "status": 200,
-     "loadMs": 275,
+     "loadMs": 320,
      "weightKB": 1552,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/projects",
      "status": 200,
-     "loadMs": 268,
+     "loadMs": 293,
      "weightKB": 2199,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/calculator",
      "status": 200,
-     "loadMs": 367,
+     "loadMs": 298,
      "weightKB": 607,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/about",
      "status": 200,
-     "loadMs": 253,
+     "loadMs": 295,
      "weightKB": 849,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/contact",
      "status": 200,
-     "loadMs": 768,
+     "loadMs": 693,
      "weightKB": 523,
      "errors": 0
     }
@@ -106,6 +101,47 @@
     ]
    },
    "findings": [
+    {
+     "id": "911c9d75b998",
+     "severity": "minor",
+     "category": "speed",
+     "title": "Home page weighs 2.3 MB",
+     "detail": "171 requests. Smaller images would make it faster on mobile data.",
+     "key": "weight",
+     "evidence": {
+      "biggest": [
+       {
+        "url": "https://gowher-solar-panel.vercel.app/assets/house-day-BHoGmQpV.jpg",
+        "kb": 352,
+        "type": "Image"
+       },
+       {
+        "url": "https://gowher-solar-panel.vercel.app/assets/installation-team-DYivibL7.jpg",
+        "kb": 341,
+        "type": "Image"
+       },
+       {
+        "url": "https://gowher-solar-panel.vercel.app/assets/kashmir-solar-logo-BmmXUedC.png",
+        "kb": 245,
+        "type": "Image"
+       },
+       {
+        "url": "https://gowher-solar-panel.vercel.app/project5.jpg",
+        "kb": 229,
+        "type": "Image"
+       },
+       {
+        "url": "https://gowher-solar-panel.vercel.app/project2.jpg",
+        "kb": 200,
+        "type": "Image"
+       }
+      ]
+     },
+     "issue": {
+      "number": 10,
+      "url": "https://github.com/shahid0998/site-doctor/issues/10"
+     }
+    },
     {
      "id": "4a5a5fc5ed2d",
      "severity": "info",
@@ -147,10 +183,19 @@
     }
    ],
    "diagnosis": {
-    "by": "rules",
-    "summary": "Healthy: no problems a visitor would notice.",
-    "note_for_owner": "Your website checked out fine today. Nothing to do.",
-    "items": []
+    "by": "qwen2.5:3b",
+    "summary": "The site is functioning well, but the home page is slightly overweight and could be optimized for faster mobile data.",
+    "note_for_owner": "The home page is a bit heavy and could benefit from smaller images to improve mobile data performance.",
+    "items": [
+     {
+      "cause": "images:171:srcset=\"https://gowher-solar-panel.vercel.app/images/panels/1x1/1x1-1024x768.jpg\"",
+      "explanation": "The home page is 2.3 MB in size, which is within acceptable limits but could be optimized.",
+      "finding_id": "911c9d75b998",
+      "fix": "Replace the image URLs with smaller versions or optimize existing images to reduce file size.",
+      "edits": []
+     }
+    ],
+    "trace": []
    },
    "shots": {
     "desktop": "shots/solar.jpg",
@@ -169,12 +214,12 @@
    "checked": true,
    "score": 88,
    "status": "stable",
-   "ms": 14776,
+   "ms": 69290,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 51,
-    "loadMs": 261,
+    "ttfbMs": 183,
+    "loadMs": 391,
     "weightKB": 2062,
     "requests": 7,
     "sslDays": 39,
@@ -182,7 +227,7 @@
     "pages": 1,
     "linksChecked": 2,
     "consoleErrors": 0,
-    "visualChange": 1.2,
+    "visualChange": 0,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -190,7 +235,7 @@
     {
      "url": "https://build-x-indian-structural-engineeri.vercel.app",
      "status": 200,
-     "loadMs": 261,
+     "loadMs": 391,
      "weightKB": 2062,
      "errors": 0
     }
@@ -379,39 +424,48 @@
     }
    ],
    "diagnosis": {
-    "by": "rules",
-    "summary": "4 problems found (0 critical, 0 major). Most urgent: File fails to load: logo.svg.",
-    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "by": "qwen2.5:3b",
+    "summary": "There are minor issues with image sizes and a 404 error. Address these to improve performance and user experience.",
+    "note_for_owner": "",
     "items": [
      {
+      "cause": "index.html:28, index.html:29",
+      "edits": [],
+      "explanation": "The logo.svg file cannot be loaded, causing a 404 error.",
       "finding_id": "f838ea099419",
-      "explanation": "A file the page asks for is missing, for example the browser-tab icon or a font.",
-      "cause": "The file was renamed, moved or never uploaded, or the path in the code is wrong. Found in index.html:28.",
-      "fix": "Upload the file, or change the path in the code to a file that exists.",
-      "edits": []
+      "fix": "Check the file path and ensure the logo.svg file exists in the correct location.",
+      "severity": "minor",
+      "summary": "Logo.svg file missing or incorrect path."
      },
      {
+      "cause": "",
+      "edits": [],
+      "explanation": "The home page is large and could be optimized for faster loading.",
       "finding_id": "537556f015e3",
-      "explanation": "The page loads slowly, especially on mobile data.",
-      "cause": "Large images or too many files.",
-      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
-      "edits": []
+      "fix": "Consider reducing image sizes and using smaller images.",
+      "severity": "minor",
+      "summary": "Home page is large and could be optimized."
      },
      {
+      "cause": "index.html:184",
+      "edits": [],
+      "explanation": "The project_cfrp.png image is too large and could be resized or converted to a smaller format.",
       "finding_id": "7feb6d3b7421",
-      "explanation": "The page loads slowly, especially on mobile data.",
-      "cause": "Large images or too many files. Found in index.html:184.",
-      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
-      "edits": []
+      "fix": "Resize the image or convert it to a more efficient format like WebP or AVIF.",
+      "severity": "minor",
+      "summary": "Project_cfrp.png image is oversized."
      },
      {
+      "cause": "css/style.css:151",
+      "edits": [],
+      "explanation": "The hero_retrofitting.png image is too large and could be resized or converted to a smaller format.",
       "finding_id": "a66a700bd8ae",
-      "explanation": "The page loads slowly, especially on mobile data.",
-      "cause": "Large images or too many files. Found in css/style.css:151.",
-      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
-      "edits": []
+      "fix": "Resize the image or convert it to a more efficient format like WebP or AVIF.",
+      "severity": "minor",
+      "summary": "Hero_retrofitting.png image is oversized."
      }
-    ]
+    ],
+    "trace": []
    },
    "shots": {
     "desktop": "shots/buildx.jpg",
@@ -429,12 +483,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 39009,
+   "ms": 65944,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 40,
-    "loadMs": 348,
+    "ttfbMs": 234,
+    "loadMs": 639,
     "weightKB": 1628,
     "requests": 21,
     "sslDays": 39,
@@ -442,43 +496,43 @@
     "pages": 5,
     "linksChecked": 4,
     "consoleErrors": 0,
-    "visualChange": 5,
-    "selfMotion": 0,
+    "visualChange": 0,
+    "selfMotion": 0.4,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://honeywebsite2-main.vercel.app",
      "status": 200,
-     "loadMs": 348,
+     "loadMs": 639,
      "weightKB": 1628,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/index.html",
      "status": 200,
-     "loadMs": 228,
-     "weightKB": 1113,
+     "loadMs": 281,
+     "weightKB": 1238,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/products.html",
      "status": 200,
-     "loadMs": 242,
-     "weightKB": 1411,
+     "loadMs": 284,
+     "weightKB": 1475,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/about.html",
      "status": 200,
-     "loadMs": 248,
+     "loadMs": 283,
      "weightKB": 797,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/contact.html",
      "status": 200,
-     "loadMs": 725,
+     "loadMs": 889,
      "weightKB": 478,
      "errors": 0
     }
@@ -571,18 +625,19 @@
     }
    ],
    "diagnosis": {
-    "by": "rules",
-    "summary": "1 problem found (0 critical, 0 major). Most urgent: Home page weighs 1.6 MB.",
-    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "by": "qwen2.5:3b",
+    "summary": "The site is functioning well, but the home page is slightly overweight and could be optimized for faster mobile loading.",
+    "note_for_owner": "The home page is a bit heavy, but everything else is fine. Consider optimizing images for faster mobile load times.",
     "items": [
      {
+      "cause": "fetch_url(url='https://honeywebsite2-main.vercel.app/')",
+      "edits": [],
+      "explanation": "The home page is taking up too much space (1.6 MB) and could be improved for faster mobile data usage.",
       "finding_id": "353ccaf953ac",
-      "explanation": "The page loads slowly, especially on mobile data.",
-      "cause": "Large images or too many files.",
-      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
-      "edits": []
+      "fix": "Optimize images to reduce the page size."
      }
-    ]
+    ],
+    "trace": []
    },
    "shots": {
     "desktop": "shots/dietrus.jpg",
@@ -600,12 +655,12 @@
    "checked": true,
    "score": 98,
    "status": "stable",
-   "ms": 15522,
+   "ms": 17134,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 50,
-    "loadMs": 464,
+    "ttfbMs": 160,
+    "loadMs": 570,
     "weightKB": 174,
     "requests": 12,
     "sslDays": 39,
@@ -613,15 +668,15 @@
     "pages": 1,
     "linksChecked": 1,
     "consoleErrors": 0,
-    "visualChange": 2.4,
-    "selfMotion": 0.5,
+    "visualChange": 0.3,
+    "selfMotion": 0.8,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://ascend-website-kohl.vercel.app",
      "status": 200,
-     "loadMs": 464,
+     "loadMs": 570,
      "weightKB": 174,
      "errors": 0
     }
@@ -708,12 +763,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 18746,
+   "ms": 33783,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 37,
-    "loadMs": 1262,
+    "ttfbMs": 248,
+    "loadMs": 955,
     "weightKB": 1479,
     "requests": 16,
     "sslDays": 39,
@@ -721,7 +776,7 @@
     "pages": 4,
     "linksChecked": 12,
     "consoleErrors": 0,
-    "visualChange": 27.7,
+    "visualChange": 3.6,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -729,28 +784,28 @@
     {
      "url": "https://shahid-firdous.vercel.app",
      "status": 200,
-     "loadMs": 1262,
+     "loadMs": 955,
      "weightKB": 1479,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/projects",
      "status": 200,
-     "loadMs": 452,
+     "loadMs": 396,
      "weightKB": 2083,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/about",
      "status": 200,
-     "loadMs": 452,
+     "loadMs": 377,
      "weightKB": 1480,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/contact",
      "status": 200,
-     "loadMs": 531,
+     "loadMs": 398,
      "weightKB": 1477,
      "errors": 0
     }
@@ -843,18 +898,19 @@
     }
    ],
    "diagnosis": {
-    "by": "rules",
-    "summary": "1 problem found (0 critical, 0 major). Most urgent: Oversized image: portrait.png (717 KB).",
-    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "by": "qwen2.5:3b",
+    "summary": "The site has oversized images that can be optimized for better performance.",
+    "note_for_owner": "Some images are too large. Consider reducing their size or format.",
     "items": [
      {
+      "cause": "src/data/content.ts:19, src/pages/index.astro:12, src/scripts/motion.ts:37",
+      "edits": [],
+      "explanation": "Oversized image: portrait.png (717 KB).",
       "finding_id": "9040b68389fc",
-      "explanation": "The page loads slowly, especially on mobile data.",
-      "cause": "Large images or too many files. Found in src/data/content.ts:19.",
-      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
-      "edits": []
+      "fix": "Resize or convert to WebP/AVIF."
      }
-    ]
+    ],
+    "trace": []
    },
    "shots": {
     "desktop": "shots/portfolio.jpg",
@@ -872,12 +928,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 16783,
+   "ms": 28295,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 37,
-    "loadMs": 249,
+    "ttfbMs": 152,
+    "loadMs": 457,
     "weightKB": 287,
     "requests": 19,
     "sslDays": 39,
@@ -885,15 +941,15 @@
     "pages": 1,
     "linksChecked": 2,
     "consoleErrors": 0,
-    "visualChange": 3.5,
-    "selfMotion": 0.7,
+    "visualChange": 0.5,
+    "selfMotion": 0.6,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://scope-creep-radar-jet.vercel.app",
      "status": 200,
-     "loadMs": 249,
+     "loadMs": 457,
      "weightKB": 287,
      "errors": 0
     }
@@ -978,18 +1034,19 @@
     }
    ],
    "diagnosis": {
-    "by": "rules",
-    "summary": "1 problem found (0 critical, 0 major). Most urgent: No meta description.",
-    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "by": "qwen2.5:3b",
+    "summary": "The site needs a meta description to improve search visibility.",
+    "note_for_owner": "It's important to have a meta description for better search results.",
     "items": [
      {
+      "cause": "index.html:11",
+      "edits": [],
+      "explanation": "Google shows no meta description in search results.",
       "finding_id": "54a898aa50b6",
-      "explanation": "Google and social apps understand the page less well.",
-      "cause": "Missing page information (title, description, alt text or language). Found in index.html:11.",
-      "fix": "Add the missing tag or attribute in the page <head> or <img> tags.",
-      "edits": []
+      "fix": "Add a meta description in the <head> section of index.html"
      }
-    ]
+    ],
+    "trace": []
    },
    "shots": {
     "desktop": "shots/scope-radar.jpg",
