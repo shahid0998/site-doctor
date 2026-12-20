@@ -1,0 +1,1037 @@
+{
+ "runAt": "2026-12-20T23:10:07.305Z",
+ "durationMs": 161233,
+ "schedule": "Every day at 08:00 IST (02:30 UTC)",
+ "doctor": "rules",
+ "issues": {
+  "created": 9,
+  "updated": 0,
+  "closed": 0
+ },
+ "repo": "shahid0998/site-doctor",
+ "results": [
+  {
+   "site": {
+    "name": "Kashmir Solar Power",
+    "slug": "solar",
+    "url": "https://gowher-solar-panel.vercel.app",
+    "repo": "shahid0998/gowher-solar-panel",
+    "client": true
+   },
+   "checked": true,
+   "score": 98,
+   "status": "stable",
+   "ms": 59483,
+   "vitals": {
+    "up": true,
+    "httpStatus": 200,
+    "ttfbMs": 68,
+    "loadMs": 3560,
+    "weightKB": 1406,
+    "requests": 145,
+    "sslDays": 39,
+    "sslIssuer": "Google Trust Services",
+    "pages": 7,
+    "linksChecked": 0,
+    "consoleErrors": 0,
+    "visualChange": null,
+    "selfMotion": 27.9,
+    "mobileOverflow": 0
+   },
+   "pages": [
+    {
+     "url": "https://gowher-solar-panel.vercel.app",
+     "status": 200,
+     "loadMs": 3560,
+     "weightKB": 1406,
+     "errors": 0
+    },
+    {
+     "url": "https://gowher-solar-panel.vercel.app/why-solar",
+     "status": 200,
+     "loadMs": 280,
+     "weightKB": 605,
+     "errors": 0
+    },
+    {
+     "url": "https://gowher-solar-panel.vercel.app/services",
+     "status": 200,
+     "loadMs": 244,
+     "weightKB": 1552,
+     "errors": 0
+    },
+    {
+     "url": "https://gowher-solar-panel.vercel.app/projects",
+     "status": 200,
+     "loadMs": 253,
+     "weightKB": 2199,
+     "errors": 0
+    },
+    {
+     "url": "https://gowher-solar-panel.vercel.app/calculator",
+     "status": 200,
+     "loadMs": 168,
+     "weightKB": 607,
+     "errors": 0
+    },
+    {
+     "url": "https://gowher-solar-panel.vercel.app/about",
+     "status": 200,
+     "loadMs": 144,
+     "weightKB": 849,
+     "errors": 0
+    },
+    {
+     "url": "https://gowher-solar-panel.vercel.app/contact",
+     "status": 200,
+     "loadMs": 757,
+     "weightKB": 513,
+     "errors": 0
+    }
+   ],
+   "contacts": {
+    "whatsapp": [],
+    "phone": [
+     "+917006919297"
+    ],
+    "email": [
+     "kashmirsolarpower71@gmail.com",
+     "gowher73@gmail.com"
+    ]
+   },
+   "findings": [
+    {
+     "id": "4a5a5fc5ed2d",
+     "severity": "info",
+     "category": "seo",
+     "title": "No favicon",
+     "detail": "The browser tab shows a blank icon.",
+     "key": "icon"
+    },
+    {
+     "id": "a63b42455450",
+     "severity": "info",
+     "category": "seo",
+     "title": "No robots.txt",
+     "detail": "Optional, but it tells search engines where the sitemap is.",
+     "key": "robots"
+    },
+    {
+     "id": "dd4083600270",
+     "severity": "info",
+     "category": "seo",
+     "title": "No sitemap.xml",
+     "detail": "A sitemap helps Google find every page.",
+     "key": "sitemap"
+    },
+    {
+     "id": "d7d71986c6e8",
+     "severity": "info",
+     "category": "security",
+     "title": "Missing security headers: X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+     "detail": "These browser protections are off. Can be added in vercel.json headers.",
+     "key": "headers",
+     "evidence": {
+      "missing": [
+       "X-Content-Type-Options",
+       "Content-Security-Policy",
+       "Referrer-Policy"
+      ]
+     }
+    }
+   ],
+   "diagnosis": {
+    "by": "rules",
+    "summary": "Healthy: no problems a visitor would notice.",
+    "note_for_owner": "Your website checked out fine today. Nothing to do.",
+    "items": []
+   },
+   "shots": {
+    "desktop": "shots/solar.jpg",
+    "mobile": "shots/solar-mobile.jpg",
+    "prev": null
+   }
+  },
+  {
+   "site": {
+    "name": "BuildX Structural Engineering",
+    "slug": "buildx",
+    "url": "https://build-x-indian-structural-engineeri.vercel.app",
+    "repo": "shahid0998/BuildX-Indian-Structural-Engineerin",
+    "client": true
+   },
+   "checked": true,
+   "score": 88,
+   "status": "stable",
+   "ms": 13814,
+   "vitals": {
+    "up": true,
+    "httpStatus": 200,
+    "ttfbMs": 36,
+    "loadMs": 244,
+    "weightKB": 2062,
+    "requests": 7,
+    "sslDays": 39,
+    "sslIssuer": "Google Trust Services",
+    "pages": 1,
+    "linksChecked": 2,
+    "consoleErrors": 0,
+    "visualChange": null,
+    "selfMotion": 0.6,
+    "mobileOverflow": 0
+   },
+   "pages": [
+    {
+     "url": "https://build-x-indian-structural-engineeri.vercel.app",
+     "status": 200,
+     "loadMs": 244,
+     "weightKB": 2062,
+     "errors": 0
+    }
+   ],
+   "contacts": {
+    "whatsapp": [
+     "917889443049",
+     "917889443049"
+    ],
+    "phone": [
+     "+917889443049",
+     "+916006452319"
+    ],
+    "email": [
+     "info@indianstructuralengineering.com"
+    ]
+   },
+   "findings": [
+    {
+     "id": "f838ea099419",
+     "severity": "minor",
+     "category": "files",
+     "title": "File fails to load: logo.svg",
+     "detail": "https://build-x-indian-structural-engineeri.vercel.app asks for https://build-x-indian-structural-engineeri.vercel.app/images/logo.svg and gets 404.",
+     "key": "asset-https://build-x-indian-structural-engineeri.vercel.app/images/logo.svg",
+     "page": "https://build-x-indian-structural-engineeri.vercel.app",
+     "needle": "/images/logo.svg",
+     "evidence": {
+      "url": "https://build-x-indian-structural-engineeri.vercel.app/images/logo.svg",
+      "status": 404
+     },
+     "where": [
+      {
+       "path": "index.html",
+       "line": 28,
+       "snippet": "26| \n27|   <!-- Favicon: logo shown in browser tab and Google search results -->\n28|   <link rel=\"icon\" type=\"image/svg+xml\" href=\"images/logo.svg\" />\n29|   <link rel=\"shortcut icon\" href=\"images/logo.svg\" />\n30|   <link rel=\"stylesheet\" href=\"css/style.css?v=2\" />",
+       "url": "https://github.com/shahid0998/BuildX-Indian-Structural-Engineerin/blob/main/index.html#L28",
+       "matched": "logo.svg"
+      },
+      {
+       "path": "index.html",
+       "line": 29,
+       "snippet": "27|   <!-- Favicon: logo shown in browser tab and Google search results -->\n28|   <link rel=\"icon\" type=\"image/svg+xml\" href=\"images/logo.svg\" />\n29|   <link rel=\"shortcut icon\" href=\"images/logo.svg\" />\n30|   <link rel=\"stylesheet\" href=\"css/style.css?v=2\" />\n31| </head>",
+       "url": "https://github.com/shahid0998/BuildX-Indian-Structural-Engineerin/blob/main/index.html#L29",
+       "matched": "logo.svg"
+      }
+     ],
+     "issue": {
+      "number": 1,
+      "url": "https://github.com/shahid0998/site-doctor/issues/1"
+     }
+    },
+    {
+     "id": "2fe4bf91b6c3",
+     "severity": "info",
+     "category": "links",
+     "title": "Couldn't verify link: indianstructuralengineering",
+     "detail": "https://www.instagram.com/indianstructuralengineering?igsh=ZmtxMm9nbWtqaDg1 blocks automatic checks (HTTP 429). Probably fine, but check it by hand.",
+     "key": "blocked-https://www.instagram.com/indianstructuralengineering?igsh=ZmtxMm9nbWtqaDg1",
+     "page": "https://build-x-indian-structural-engineeri.vercel.app"
+    },
+    {
+     "id": "537556f015e3",
+     "severity": "minor",
+     "category": "speed",
+     "title": "Home page weighs 2.0 MB",
+     "detail": "7 requests. Smaller images would make it faster on mobile data.",
+     "key": "weight",
+     "evidence": {
+      "biggest": [
+       {
+        "url": "https://build-x-indian-structural-engineeri.vercel.app/images/hero_retrofitting.png",
+        "kb": 1052,
+        "type": "Image"
+       },
+       {
+        "url": "https://build-x-indian-structural-engineeri.vercel.app/images/project_cfrp.png",
+        "kb": 990,
+        "type": "Image"
+       },
+       {
+        "url": "https://build-x-indian-structural-engineeri.vercel.app/",
+        "kb": 9,
+        "type": "Document"
+       },
+       {
+        "url": "https://build-x-indian-structural-engineeri.vercel.app/css/style.css?v=2",
+        "kb": 7,
+        "type": "Stylesheet"
+       },
+       {
+        "url": "https://build-x-indian-structural-engineeri.vercel.app/js/main.js",
+        "kb": 2,
+        "type": "Script"
+       }
+      ]
+     },
+     "issue": {
+      "number": 2,
+      "url": "https://github.com/shahid0998/site-doctor/issues/2"
+     }
+    },
+    {
+     "id": "7feb6d3b7421",
+     "severity": "minor",
+     "category": "speed",
+     "title": "Oversized image: project_cfrp.png (990 KB)",
+     "detail": "Resize or convert to WebP/AVIF; images on a web page rarely need more than ~200 KB.",
+     "key": "bigimg-https://build-x-indian-structural-engineeri.vercel.app/images/project_cfrp.png",
+     "needle": "/images/project_cfrp.png",
+     "where": [
+      {
+       "path": "index.html",
+       "line": 184,
+       "snippet": "182|           </div>\n183|           <div class=\"about-img-wrap\">\n184|             <img src=\"images/project_cfrp.png\" alt=\"BuildX structural retrofitting CFRP strengthening project\" />\n185|             <div class=\"about-img-overlay\"></div>\n186|             <div class=\"about-badge\">",
+       "url": "https://github.com/shahid0998/BuildX-Indian-Structural-Engineerin/blob/main/index.html#L184",
+       "matched": "project_cfrp.png"
+      }
+     ],
+     "issue": {
+      "number": 3,
+      "url": "https://github.com/shahid0998/site-doctor/issues/3"
+     }
+    },
+    {
+     "id": "a66a700bd8ae",
+     "severity": "minor",
+     "category": "speed",
+     "title": "Oversized image: hero_retrofitting.png (1052 KB)",
+     "detail": "Resize or convert to WebP/AVIF; images on a web page rarely need more than ~200 KB.",
+     "key": "bigimg-https://build-x-indian-structural-engineeri.vercel.app/images/hero_retrofitting.png",
+     "needle": "/images/hero_retrofitting.png",
+     "where": [
+      {
+       "path": "css/style.css",
+       "line": 151,
+       "snippet": "149| .hero-bg {\n150|   position: absolute; inset: 0;\n151|   background-image: url('../images/hero_retrofitting.png');\n152|   background-size: cover; background-position: center;\n153|   filter: brightness(0.22) saturate(0.5);",
+       "url": "https://github.com/shahid0998/BuildX-Indian-Structural-Engineerin/blob/main/css/style.css#L151",
+       "matched": "/images/hero_retrofitting.png"
+      }
+     ],
+     "issue": {
+      "number": 4,
+      "url": "https://github.com/shahid0998/site-doctor/issues/4"
+     }
+    },
+    {
+     "id": "866d7beee45d",
+     "severity": "info",
+     "category": "seo",
+     "title": "No share image (og:image)",
+     "detail": "Links shared on WhatsApp and Facebook show no preview picture.",
+     "key": "og",
+     "needle": "</head>"
+    },
+    {
+     "id": "92999dba5746",
+     "severity": "info",
+     "category": "seo",
+     "title": "No robots.txt",
+     "detail": "Optional, but it tells search engines where the sitemap is.",
+     "key": "robots"
+    },
+    {
+     "id": "742aff8414f4",
+     "severity": "info",
+     "category": "seo",
+     "title": "No sitemap.xml",
+     "detail": "A sitemap helps Google find every page.",
+     "key": "sitemap"
+    },
+    {
+     "id": "dd7284289d9f",
+     "severity": "info",
+     "category": "security",
+     "title": "Missing security headers: X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+     "detail": "These browser protections are off. Can be added in vercel.json headers.",
+     "key": "headers",
+     "evidence": {
+      "missing": [
+       "X-Content-Type-Options",
+       "Content-Security-Policy",
+       "Referrer-Policy"
+      ]
+     }
+    }
+   ],
+   "diagnosis": {
+    "by": "rules",
+    "summary": "4 problems found (0 critical, 0 major). Most urgent: File fails to load: logo.svg.",
+    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "items": [
+     {
+      "finding_id": "f838ea099419",
+      "explanation": "A file the page asks for is missing, for example the browser-tab icon or a font.",
+      "cause": "The file was renamed, moved or never uploaded, or the path in the code is wrong. Found in index.html:28.",
+      "fix": "Upload the file, or change the path in the code to a file that exists.",
+      "edits": []
+     },
+     {
+      "finding_id": "537556f015e3",
+      "explanation": "The page loads slowly, especially on mobile data.",
+      "cause": "Large images or too many files.",
+      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
+      "edits": []
+     },
+     {
+      "finding_id": "7feb6d3b7421",
+      "explanation": "The page loads slowly, especially on mobile data.",
+      "cause": "Large images or too many files. Found in index.html:184.",
+      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
+      "edits": []
+     },
+     {
+      "finding_id": "a66a700bd8ae",
+      "explanation": "The page loads slowly, especially on mobile data.",
+      "cause": "Large images or too many files. Found in css/style.css:151.",
+      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
+      "edits": []
+     }
+    ]
+   },
+   "shots": {
+    "desktop": "shots/buildx.jpg",
+    "mobile": "shots/buildx-mobile.jpg",
+    "prev": null
+   }
+  },
+  {
+   "site": {
+    "name": "Dietrus Kashmiri Honey",
+    "slug": "dietrus",
+    "url": "https://honeywebsite2-main.vercel.app",
+    "repo": "shahid0998/honey.website2"
+   },
+   "checked": true,
+   "score": 96,
+   "status": "stable",
+   "ms": 37735,
+   "vitals": {
+    "up": true,
+    "httpStatus": 200,
+    "ttfbMs": 106,
+    "loadMs": 314,
+    "weightKB": 1628,
+    "requests": 21,
+    "sslDays": 39,
+    "sslIssuer": "Google Trust Services",
+    "pages": 5,
+    "linksChecked": 4,
+    "consoleErrors": 0,
+    "visualChange": null,
+    "selfMotion": 0,
+    "mobileOverflow": 0
+   },
+   "pages": [
+    {
+     "url": "https://honeywebsite2-main.vercel.app",
+     "status": 200,
+     "loadMs": 314,
+     "weightKB": 1628,
+     "errors": 0
+    },
+    {
+     "url": "https://honeywebsite2-main.vercel.app/index.html",
+     "status": 200,
+     "loadMs": 246,
+     "weightKB": 1114,
+     "errors": 0
+    },
+    {
+     "url": "https://honeywebsite2-main.vercel.app/products.html",
+     "status": 200,
+     "loadMs": 348,
+     "weightKB": 1411,
+     "errors": 0
+    },
+    {
+     "url": "https://honeywebsite2-main.vercel.app/about.html",
+     "status": 200,
+     "loadMs": 138,
+     "weightKB": 797,
+     "errors": 0
+    },
+    {
+     "url": "https://honeywebsite2-main.vercel.app/contact.html",
+     "status": 200,
+     "loadMs": 643,
+     "weightKB": 478,
+     "errors": 0
+    }
+   ],
+   "contacts": {
+    "whatsapp": [
+     "917889424840",
+     "917889424840",
+     "917889424840",
+     "917889424840",
+     "917889424840"
+    ],
+    "phone": [
+     "+917889424840"
+    ],
+    "email": []
+   },
+   "findings": [
+    {
+     "id": "353ccaf953ac",
+     "severity": "minor",
+     "category": "speed",
+     "title": "Home page weighs 1.6 MB",
+     "detail": "21 requests. Smaller images would make it faster on mobile data.",
+     "key": "weight",
+     "evidence": {
+      "biggest": [
+       {
+        "url": "https://honeywebsite2-main.vercel.app/assets/img/hero-ai.webp",
+        "kb": 217,
+        "type": "Image"
+       },
+       {
+        "url": "https://honeywebsite2-main.vercel.app/assets/img/photo-range.webp",
+        "kb": 140,
+        "type": "Image"
+       },
+       {
+        "url": "https://honeywebsite2-main.vercel.app/assets/img/photo-wild.webp",
+        "kb": 130,
+        "type": "Image"
+       },
+       {
+        "url": "https://honeywebsite2-main.vercel.app/assets/img/saffron-crocus.webp",
+        "kb": 125,
+        "type": "Image"
+       },
+       {
+        "url": "https://honeywebsite2-main.vercel.app/assets/img/dryfruit-lifestyle.webp",
+        "kb": 124,
+        "type": "Image"
+       }
+      ]
+     },
+     "issue": {
+      "number": 5,
+      "url": "https://github.com/shahid0998/site-doctor/issues/5"
+     }
+    },
+    {
+     "id": "be4c4f25b4d5",
+     "severity": "info",
+     "category": "seo",
+     "title": "No robots.txt",
+     "detail": "Optional, but it tells search engines where the sitemap is.",
+     "key": "robots"
+    },
+    {
+     "id": "b23d76304351",
+     "severity": "info",
+     "category": "seo",
+     "title": "No sitemap.xml",
+     "detail": "A sitemap helps Google find every page.",
+     "key": "sitemap"
+    },
+    {
+     "id": "768388af96c7",
+     "severity": "info",
+     "category": "security",
+     "title": "Missing security headers: X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+     "detail": "These browser protections are off. Can be added in vercel.json headers.",
+     "key": "headers",
+     "evidence": {
+      "missing": [
+       "X-Content-Type-Options",
+       "Content-Security-Policy",
+       "Referrer-Policy"
+      ]
+     }
+    }
+   ],
+   "diagnosis": {
+    "by": "rules",
+    "summary": "1 problem found (0 critical, 0 major). Most urgent: Home page weighs 1.6 MB.",
+    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "items": [
+     {
+      "finding_id": "353ccaf953ac",
+      "explanation": "The page loads slowly, especially on mobile data.",
+      "cause": "Large images or too many files.",
+      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
+      "edits": []
+     }
+    ]
+   },
+   "shots": {
+    "desktop": "shots/dietrus.jpg",
+    "mobile": "shots/dietrus-mobile.jpg",
+    "prev": null
+   }
+  },
+  {
+   "site": {
+    "name": "Ascend Coaching Centre",
+    "slug": "ascend",
+    "url": "https://ascend-website-kohl.vercel.app",
+    "repo": "shahid0998/Acend-website"
+   },
+   "checked": true,
+   "score": 98,
+   "status": "stable",
+   "ms": 11300,
+   "vitals": {
+    "up": true,
+    "httpStatus": 200,
+    "ttfbMs": 117,
+    "loadMs": 423,
+    "weightKB": 174,
+    "requests": 12,
+    "sslDays": 39,
+    "sslIssuer": "Google Trust Services",
+    "pages": 1,
+    "linksChecked": 1,
+    "consoleErrors": 0,
+    "visualChange": null,
+    "selfMotion": 0.6,
+    "mobileOverflow": 0
+   },
+   "pages": [
+    {
+     "url": "https://ascend-website-kohl.vercel.app",
+     "status": 200,
+     "loadMs": 423,
+     "weightKB": 174,
+     "errors": 0
+    }
+   ],
+   "contacts": {
+    "whatsapp": [],
+    "phone": [
+     "+917066873498"
+    ],
+    "email": [
+     "shahidfirdous113@gmail.com",
+     "shahidfirdous113@gmail.com"
+    ]
+   },
+   "findings": [
+    {
+     "id": "8842e683b092",
+     "severity": "info",
+     "category": "seo",
+     "title": "No share image (og:image)",
+     "detail": "Links shared on WhatsApp and Facebook show no preview picture.",
+     "key": "og",
+     "needle": "</head>"
+    },
+    {
+     "id": "d8f4ed2ec476",
+     "severity": "info",
+     "category": "seo",
+     "title": "No main heading (<h1>)",
+     "detail": "Each page should have one <h1> describing it.",
+     "key": "h1"
+    },
+    {
+     "id": "ff254af4df62",
+     "severity": "info",
+     "category": "seo",
+     "title": "No robots.txt",
+     "detail": "Optional, but it tells search engines where the sitemap is.",
+     "key": "robots"
+    },
+    {
+     "id": "4af374102ef5",
+     "severity": "info",
+     "category": "seo",
+     "title": "No sitemap.xml",
+     "detail": "A sitemap helps Google find every page.",
+     "key": "sitemap"
+    },
+    {
+     "id": "37763b71b27f",
+     "severity": "info",
+     "category": "security",
+     "title": "Missing security headers: X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+     "detail": "These browser protections are off. Can be added in vercel.json headers.",
+     "key": "headers",
+     "evidence": {
+      "missing": [
+       "X-Content-Type-Options",
+       "Content-Security-Policy",
+       "Referrer-Policy"
+      ]
+     }
+    }
+   ],
+   "diagnosis": {
+    "by": "rules",
+    "summary": "Healthy: no problems a visitor would notice.",
+    "note_for_owner": "Your website checked out fine today. Nothing to do.",
+    "items": []
+   },
+   "shots": {
+    "desktop": "shots/ascend.jpg",
+    "mobile": "shots/ascend-mobile.jpg",
+    "prev": null
+   }
+  },
+  {
+   "site": {
+    "name": "Portfolio",
+    "slug": "portfolio",
+    "url": "https://shahid-firdous.vercel.app",
+    "repo": "shahid0998/MY-Portfolio"
+   },
+   "checked": true,
+   "score": 78,
+   "status": "stable",
+   "ms": 15491,
+   "vitals": {
+    "up": true,
+    "httpStatus": 200,
+    "ttfbMs": 110,
+    "loadMs": 315,
+    "weightKB": 1479,
+    "requests": 16,
+    "sslDays": 39,
+    "sslIssuer": "Google Trust Services",
+    "pages": 4,
+    "linksChecked": 12,
+    "consoleErrors": 12,
+    "visualChange": null,
+    "selfMotion": 0,
+    "mobileOverflow": 0
+   },
+   "pages": [
+    {
+     "url": "https://shahid-firdous.vercel.app",
+     "status": 200,
+     "loadMs": 315,
+     "weightKB": 1479,
+     "errors": 3
+    },
+    {
+     "url": "https://shahid-firdous.vercel.app/projects",
+     "status": 200,
+     "loadMs": 241,
+     "weightKB": 2083,
+     "errors": 3
+    },
+    {
+     "url": "https://shahid-firdous.vercel.app/about",
+     "status": 200,
+     "loadMs": 244,
+     "weightKB": 1480,
+     "errors": 3
+    },
+    {
+     "url": "https://shahid-firdous.vercel.app/contact",
+     "status": 200,
+     "loadMs": 248,
+     "weightKB": 1477,
+     "errors": 3
+    }
+   ],
+   "contacts": {
+    "whatsapp": [],
+    "phone": [
+     "+919103097877"
+    ],
+    "email": [
+     "shahidfirdous234@gmail.com"
+    ]
+   },
+   "findings": [
+    {
+     "id": "5c18cb164846",
+     "severity": "major",
+     "category": "errors",
+     "title": "JavaScript error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a Web",
+     "detail": "On https://shahid-firdous.vercel.app: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .",
+     "key": "js-THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not cr",
+     "page": "https://shahid-firdous.vercel.app",
+     "evidence": {},
+     "issue": {
+      "number": 6,
+      "url": "https://github.com/shahid0998/site-doctor/issues/6"
+     }
+    },
+    {
+     "id": "0a1c8da3fb46",
+     "severity": "major",
+     "category": "errors",
+     "title": "JavaScript error: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
+     "detail": "On https://shahid-firdous.vercel.app: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
+     "key": "js-THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
+     "page": "https://shahid-firdous.vercel.app",
+     "evidence": {},
+     "issue": {
+      "number": 7,
+      "url": "https://github.com/shahid0998/site-doctor/issues/7"
+     }
+    },
+    {
+     "id": "324622b13748",
+     "severity": "info",
+     "category": "links",
+     "title": "Couldn't verify link: shahid-firdous-7748941bb",
+     "detail": "https://www.linkedin.com/in/shahid-firdous-7748941bb/ blocks automatic checks (HTTP 999). Probably fine, but check it by hand.",
+     "key": "blocked-https://www.linkedin.com/in/shahid-firdous-7748941bb/",
+     "page": "https://shahid-firdous.vercel.app"
+    },
+    {
+     "id": "9040b68389fc",
+     "severity": "minor",
+     "category": "speed",
+     "title": "Oversized image: portrait.png (717 KB)",
+     "detail": "Resize or convert to WebP/AVIF; images on a web page rarely need more than ~200 KB.",
+     "key": "bigimg-https://shahid-firdous.vercel.app/portrait.png",
+     "needle": "/portrait.png",
+     "where": [
+      {
+       "path": "src/data/content.ts",
+       "line": 19,
+       "snippet": "17|   location: 'Budgam, Kashmir',\n18|   timeZone: 'Asia/Kolkata',\n19|   portrait: '/portrait.png', // your photo, cut out (transparent PNG)\n20|   aboutPhoto: '', // TODO: add a full-width photo, e.g. '/about.jpg'\n21|   aboutPhotoCaption: 'TODO: caption',",
+       "url": "https://github.com/shahid0998/MY-Portfolio/blob/main/src/data/content.ts#L19",
+       "matched": "/portrait.png"
+      },
+      {
+       "path": "src/pages/index.astro",
+       "line": 12,
+       "snippet": "10|     <figure class=\"home-portrait\">\n11|       <img src={site.portrait} alt={`Portrait of ${site.firstName}`} width=\"800\" height=\"1000\"\n12|         onerror=\"this.replaceWith(Object.assign(document.createElement('span'),{className:'missing mono',textContent:'TODO: add public/portrait.png'}))\" />\n13|     </figure>\n14| ",
+       "url": "https://github.com/shahid0998/MY-Portfolio/blob/main/src/pages/index.astro#L12",
+       "matched": "/portrait.png"
+      },
+      {
+       "path": "src/scripts/motion.ts",
+       "line": 37,
+       "snippet": "35|   const img = new Image();\n36|   img.onload = img.onerror = bump;\n37|   img.src = (document.getElementById('stage') as HTMLElement | null)?.dataset.portrait || '/portrait.png';\n38|   if (document.readyState === 'complete') bump(); else addEventListener('load', bump, { once: true });\n39|   setTimeout(() => { progress = 1; }, 4000); // never trap visitors behind a stuck asset",
+       "url": "https://github.com/shahid0998/MY-Portfolio/blob/main/src/scripts/motion.ts#L37",
+       "matched": "/portrait.png"
+      }
+     ],
+     "issue": {
+      "number": 8,
+      "url": "https://github.com/shahid0998/site-doctor/issues/8"
+     }
+    },
+    {
+     "id": "9fb3d8771030",
+     "severity": "info",
+     "category": "seo",
+     "title": "No robots.txt",
+     "detail": "Optional, but it tells search engines where the sitemap is.",
+     "key": "robots"
+    },
+    {
+     "id": "bc04f88cd68d",
+     "severity": "info",
+     "category": "seo",
+     "title": "No sitemap.xml",
+     "detail": "A sitemap helps Google find every page.",
+     "key": "sitemap"
+    },
+    {
+     "id": "53f3c94789eb",
+     "severity": "info",
+     "category": "security",
+     "title": "Missing security headers: X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+     "detail": "These browser protections are off. Can be added in vercel.json headers.",
+     "key": "headers",
+     "evidence": {
+      "missing": [
+       "X-Content-Type-Options",
+       "Content-Security-Policy",
+       "Referrer-Policy"
+      ]
+     }
+    }
+   ],
+   "diagnosis": {
+    "by": "rules",
+    "summary": "3 problems found (0 critical, 2 major). Most urgent: JavaScript error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a Web.",
+    "note_for_owner": "Your website is working, but 2 things need fixing so customers don't run into problems.",
+    "items": [
+     {
+      "finding_id": "5c18cb164846",
+      "explanation": "Part of the page may not work (buttons, menus, forms or animations).",
+      "cause": "A script crashes, or a file it needs fails to load.",
+      "fix": "Open the page with the browser console open (F12) and fix the first error shown.",
+      "edits": []
+     },
+     {
+      "finding_id": "0a1c8da3fb46",
+      "explanation": "Part of the page may not work (buttons, menus, forms or animations).",
+      "cause": "A script crashes, or a file it needs fails to load.",
+      "fix": "Open the page with the browser console open (F12) and fix the first error shown.",
+      "edits": []
+     },
+     {
+      "finding_id": "9040b68389fc",
+      "explanation": "The page loads slowly, especially on mobile data.",
+      "cause": "Large images or too many files. Found in src/data/content.ts:19.",
+      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
+      "edits": []
+     }
+    ]
+   },
+   "shots": {
+    "desktop": "shots/portfolio.jpg",
+    "mobile": "shots/portfolio-mobile.jpg",
+    "prev": null
+   }
+  },
+  {
+   "site": {
+    "name": "Scope Creep Radar",
+    "slug": "scope-radar",
+    "url": "https://scope-creep-radar-jet.vercel.app",
+    "repo": "shahid0998/-scope-creep-radar"
+   },
+   "checked": true,
+   "score": 96,
+   "status": "stable",
+   "ms": 10197,
+   "vitals": {
+    "up": true,
+    "httpStatus": 200,
+    "ttfbMs": 38,
+    "loadMs": 346,
+    "weightKB": 287,
+    "requests": 19,
+    "sslDays": 39,
+    "sslIssuer": "Google Trust Services",
+    "pages": 1,
+    "linksChecked": 2,
+    "consoleErrors": 0,
+    "visualChange": null,
+    "selfMotion": 0,
+    "mobileOverflow": 0
+   },
+   "pages": [
+    {
+     "url": "https://scope-creep-radar-jet.vercel.app",
+     "status": 200,
+     "loadMs": 346,
+     "weightKB": 287,
+     "errors": 0
+    }
+   ],
+   "contacts": {
+    "whatsapp": [
+     "share"
+    ],
+    "phone": [],
+    "email": []
+   },
+   "findings": [
+    {
+     "id": "54a898aa50b6",
+     "severity": "minor",
+     "category": "seo",
+     "title": "No meta description",
+     "detail": "Google shows this text under the link in search results.",
+     "key": "desc",
+     "needle": "</head>",
+     "where": [
+      {
+       "path": "index.html",
+       "line": 11,
+       "snippet": "9| <link href=\"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Special+Elite&family=VT323&display=swap\" rel=\"stylesheet\">\n10| <link rel=\"stylesheet\" href=\"style.css\">\n11| </head>\n12| <body>\n13| ",
+       "url": "https://github.com/shahid0998/-scope-creep-radar/blob/main/index.html#L11",
+       "matched": "</head>"
+      }
+     ],
+     "issue": {
+      "number": 9,
+      "url": "https://github.com/shahid0998/site-doctor/issues/9"
+     }
+    },
+    {
+     "id": "174cb4d3b541",
+     "severity": "info",
+     "category": "seo",
+     "title": "No share image (og:image)",
+     "detail": "Links shared on WhatsApp and Facebook show no preview picture.",
+     "key": "og",
+     "needle": "</head>"
+    },
+    {
+     "id": "154e247ffed6",
+     "severity": "info",
+     "category": "seo",
+     "title": "No favicon",
+     "detail": "The browser tab shows a blank icon.",
+     "key": "icon"
+    },
+    {
+     "id": "663060790338",
+     "severity": "info",
+     "category": "seo",
+     "title": "No robots.txt",
+     "detail": "Optional, but it tells search engines where the sitemap is.",
+     "key": "robots"
+    },
+    {
+     "id": "71893a679a29",
+     "severity": "info",
+     "category": "seo",
+     "title": "No sitemap.xml",
+     "detail": "A sitemap helps Google find every page.",
+     "key": "sitemap"
+    },
+    {
+     "id": "d16a891b741c",
+     "severity": "info",
+     "category": "security",
+     "title": "Missing security headers: X-Content-Type-Options, Content-Security-Policy, Referrer-Policy",
+     "detail": "These browser protections are off. Can be added in vercel.json headers.",
+     "key": "headers",
+     "evidence": {
+      "missing": [
+       "X-Content-Type-Options",
+       "Content-Security-Policy",
+       "Referrer-Policy"
+      ]
+     }
+    }
+   ],
+   "diagnosis": {
+    "by": "rules",
+    "summary": "1 problem found (0 critical, 0 major). Most urgent: No meta description.",
+    "note_for_owner": "Your website is working well. A few small improvements are possible.",
+    "items": [
+     {
+      "finding_id": "54a898aa50b6",
+      "explanation": "Google and social apps understand the page less well.",
+      "cause": "Missing page information (title, description, alt text or language). Found in index.html:11.",
+      "fix": "Add the missing tag or attribute in the page <head> or <img> tags.",
+      "edits": []
+     }
+    ]
+   },
+   "shots": {
+    "desktop": "shots/scope-radar.jpg",
+    "mobile": "shots/scope-radar-mobile.jpg",
+    "prev": null
+   }
+  }
+ ]
+}
