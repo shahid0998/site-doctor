@@ -1,12 +1,18 @@
 {
- "runAt": "2026-12-20T23:10:07.305Z",
- "durationMs": 161233,
+ "runAt": "2026-12-20T23:16:46.469Z",
+ "durationMs": 178537,
  "schedule": "Every day at 08:00 IST (02:30 UTC)",
  "doctor": "rules",
+ "doctorLog": [
+  "openai/gpt-4.1-mini: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
+  "openai/gpt-4o-mini: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
+  "openai/gpt-4.1: Unexpected token 'O', \"OK\r\n\" is not valid JSON",
+  "openai/gpt-4o: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+ ],
  "issues": {
-  "created": 9,
+  "created": 0,
   "updated": 0,
-  "closed": 0
+  "closed": 2
  },
  "repo": "shahid0998/site-doctor",
  "results": [
@@ -21,71 +27,71 @@
    "checked": true,
    "score": 98,
    "status": "stable",
-   "ms": 59483,
+   "ms": 68406,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 68,
-    "loadMs": 3560,
+    "ttfbMs": 84,
+    "loadMs": 3611,
     "weightKB": 1406,
-    "requests": 145,
+    "requests": 154,
     "sslDays": 39,
     "sslIssuer": "Google Trust Services",
     "pages": 7,
     "linksChecked": 0,
     "consoleErrors": 0,
     "visualChange": null,
-    "selfMotion": 27.9,
+    "selfMotion": 28.4,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://gowher-solar-panel.vercel.app",
      "status": 200,
-     "loadMs": 3560,
+     "loadMs": 3611,
      "weightKB": 1406,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/why-solar",
      "status": 200,
-     "loadMs": 280,
+     "loadMs": 282,
      "weightKB": 605,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/services",
      "status": 200,
-     "loadMs": 244,
+     "loadMs": 275,
      "weightKB": 1552,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/projects",
      "status": 200,
-     "loadMs": 253,
+     "loadMs": 268,
      "weightKB": 2199,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/calculator",
      "status": 200,
-     "loadMs": 168,
+     "loadMs": 367,
      "weightKB": 607,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/about",
      "status": 200,
-     "loadMs": 144,
+     "loadMs": 253,
      "weightKB": 849,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/contact",
      "status": 200,
-     "loadMs": 757,
-     "weightKB": 513,
+     "loadMs": 768,
+     "weightKB": 523,
      "errors": 0
     }
    ],
@@ -149,7 +155,7 @@
    "shots": {
     "desktop": "shots/solar.jpg",
     "mobile": "shots/solar-mobile.jpg",
-    "prev": null
+    "prev": "shots/solar-prev.jpg"
    }
   },
   {
@@ -163,12 +169,12 @@
    "checked": true,
    "score": 88,
    "status": "stable",
-   "ms": 13814,
+   "ms": 14776,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 36,
-    "loadMs": 244,
+    "ttfbMs": 51,
+    "loadMs": 261,
     "weightKB": 2062,
     "requests": 7,
     "sslDays": 39,
@@ -176,15 +182,15 @@
     "pages": 1,
     "linksChecked": 2,
     "consoleErrors": 0,
-    "visualChange": null,
-    "selfMotion": 0.6,
+    "visualChange": 1.2,
+    "selfMotion": 0,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://build-x-indian-structural-engineeri.vercel.app",
      "status": 200,
-     "loadMs": 244,
+     "loadMs": 261,
      "weightKB": 2062,
      "errors": 0
     }
@@ -423,12 +429,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 37735,
+   "ms": 39009,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 106,
-    "loadMs": 314,
+    "ttfbMs": 40,
+    "loadMs": 348,
     "weightKB": 1628,
     "requests": 21,
     "sslDays": 39,
@@ -436,7 +442,7 @@
     "pages": 5,
     "linksChecked": 4,
     "consoleErrors": 0,
-    "visualChange": null,
+    "visualChange": 5,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -444,35 +450,35 @@
     {
      "url": "https://honeywebsite2-main.vercel.app",
      "status": 200,
-     "loadMs": 314,
+     "loadMs": 348,
      "weightKB": 1628,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/index.html",
      "status": 200,
-     "loadMs": 246,
-     "weightKB": 1114,
+     "loadMs": 228,
+     "weightKB": 1113,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/products.html",
      "status": 200,
-     "loadMs": 348,
+     "loadMs": 242,
      "weightKB": 1411,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/about.html",
      "status": 200,
-     "loadMs": 138,
+     "loadMs": 248,
      "weightKB": 797,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/contact.html",
      "status": 200,
-     "loadMs": 643,
+     "loadMs": 725,
      "weightKB": 478,
      "errors": 0
     }
@@ -581,7 +587,7 @@
    "shots": {
     "desktop": "shots/dietrus.jpg",
     "mobile": "shots/dietrus-mobile.jpg",
-    "prev": null
+    "prev": "shots/dietrus-prev.jpg"
    }
   },
   {
@@ -594,12 +600,12 @@
    "checked": true,
    "score": 98,
    "status": "stable",
-   "ms": 11300,
+   "ms": 15522,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 117,
-    "loadMs": 423,
+    "ttfbMs": 50,
+    "loadMs": 464,
     "weightKB": 174,
     "requests": 12,
     "sslDays": 39,
@@ -607,15 +613,15 @@
     "pages": 1,
     "linksChecked": 1,
     "consoleErrors": 0,
-    "visualChange": null,
-    "selfMotion": 0.6,
+    "visualChange": 2.4,
+    "selfMotion": 0.5,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://ascend-website-kohl.vercel.app",
      "status": 200,
-     "loadMs": 423,
+     "loadMs": 464,
      "weightKB": 174,
      "errors": 0
     }
@@ -689,7 +695,7 @@
    "shots": {
     "desktop": "shots/ascend.jpg",
     "mobile": "shots/ascend-mobile.jpg",
-    "prev": null
+    "prev": "shots/ascend-prev.jpg"
    }
   },
   {
@@ -700,22 +706,22 @@
     "repo": "shahid0998/MY-Portfolio"
    },
    "checked": true,
-   "score": 78,
+   "score": 96,
    "status": "stable",
-   "ms": 15491,
+   "ms": 18746,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 110,
-    "loadMs": 315,
+    "ttfbMs": 37,
+    "loadMs": 1262,
     "weightKB": 1479,
     "requests": 16,
     "sslDays": 39,
     "sslIssuer": "Google Trust Services",
     "pages": 4,
     "linksChecked": 12,
-    "consoleErrors": 12,
-    "visualChange": null,
+    "consoleErrors": 0,
+    "visualChange": 27.7,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -723,30 +729,30 @@
     {
      "url": "https://shahid-firdous.vercel.app",
      "status": 200,
-     "loadMs": 315,
+     "loadMs": 1262,
      "weightKB": 1479,
-     "errors": 3
+     "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/projects",
      "status": 200,
-     "loadMs": 241,
+     "loadMs": 452,
      "weightKB": 2083,
-     "errors": 3
+     "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/about",
      "status": 200,
-     "loadMs": 244,
+     "loadMs": 452,
      "weightKB": 1480,
-     "errors": 3
+     "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/contact",
      "status": 200,
-     "loadMs": 248,
+     "loadMs": 531,
      "weightKB": 1477,
-     "errors": 3
+     "errors": 0
     }
    ],
    "contacts": {
@@ -759,34 +765,6 @@
     ]
    },
    "findings": [
-    {
-     "id": "5c18cb164846",
-     "severity": "major",
-     "category": "errors",
-     "title": "JavaScript error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a Web",
-     "detail": "On https://shahid-firdous.vercel.app: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0xffff, DEVICE = 0xffff, GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: .",
-     "key": "js-THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not cr",
-     "page": "https://shahid-firdous.vercel.app",
-     "evidence": {},
-     "issue": {
-      "number": 6,
-      "url": "https://github.com/shahid0998/site-doctor/issues/6"
-     }
-    },
-    {
-     "id": "0a1c8da3fb46",
-     "severity": "major",
-     "category": "errors",
-     "title": "JavaScript error: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
-     "detail": "On https://shahid-firdous.vercel.app: THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
-     "key": "js-THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
-     "page": "https://shahid-firdous.vercel.app",
-     "evidence": {},
-     "issue": {
-      "number": 7,
-      "url": "https://github.com/shahid0998/site-doctor/issues/7"
-     }
-    },
     {
      "id": "324622b13748",
      "severity": "info",
@@ -866,23 +844,9 @@
    ],
    "diagnosis": {
     "by": "rules",
-    "summary": "3 problems found (0 critical, 2 major). Most urgent: JavaScript error: THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a Web.",
-    "note_for_owner": "Your website is working, but 2 things need fixing so customers don't run into problems.",
+    "summary": "1 problem found (0 critical, 0 major). Most urgent: Oversized image: portrait.png (717 KB).",
+    "note_for_owner": "Your website is working well. A few small improvements are possible.",
     "items": [
-     {
-      "finding_id": "5c18cb164846",
-      "explanation": "Part of the page may not work (buttons, menus, forms or animations).",
-      "cause": "A script crashes, or a file it needs fails to load.",
-      "fix": "Open the page with the browser console open (F12) and fix the first error shown.",
-      "edits": []
-     },
-     {
-      "finding_id": "0a1c8da3fb46",
-      "explanation": "Part of the page may not work (buttons, menus, forms or animations).",
-      "cause": "A script crashes, or a file it needs fails to load.",
-      "fix": "Open the page with the browser console open (F12) and fix the first error shown.",
-      "edits": []
-     },
      {
       "finding_id": "9040b68389fc",
       "explanation": "The page loads slowly, especially on mobile data.",
@@ -895,7 +859,7 @@
    "shots": {
     "desktop": "shots/portfolio.jpg",
     "mobile": "shots/portfolio-mobile.jpg",
-    "prev": null
+    "prev": "shots/portfolio-prev.jpg"
    }
   },
   {
@@ -908,12 +872,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 10197,
+   "ms": 16783,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 38,
-    "loadMs": 346,
+    "ttfbMs": 37,
+    "loadMs": 249,
     "weightKB": 287,
     "requests": 19,
     "sslDays": 39,
@@ -921,15 +885,15 @@
     "pages": 1,
     "linksChecked": 2,
     "consoleErrors": 0,
-    "visualChange": null,
-    "selfMotion": 0,
+    "visualChange": 3.5,
+    "selfMotion": 0.7,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://scope-creep-radar-jet.vercel.app",
      "status": 200,
-     "loadMs": 346,
+     "loadMs": 249,
      "weightKB": 287,
      "errors": 0
     }
@@ -1030,7 +994,7 @@
    "shots": {
     "desktop": "shots/scope-radar.jpg",
     "mobile": "shots/scope-radar-mobile.jpg",
-    "prev": null
+    "prev": "shots/scope-radar-prev.jpg"
    }
   }
  ]
