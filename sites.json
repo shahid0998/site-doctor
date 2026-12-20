@@ -1,7 +1,7 @@
 {
   "schedule": "Every day at 08:00 IST (02:30 UTC)",
   "maxPages": 8,
-  "dashboard": "",
+  "dashboard": "https://site-doctor-taupe.vercel.app",
   "sites": [
     { "name": "Kashmir Solar Power", "slug": "solar", "url": "https://gowher-solar-panel.vercel.app", "repo": "shahid0998/gowher-solar-panel", "client": true },
     { "name": "BuildX Structural Engineering", "slug": "buildx", "url": "https://build-x-indian-structural-engineeri.vercel.app", "repo": "shahid0998/BuildX-Indian-Structural-Engineerin", "client": true },
