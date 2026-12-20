@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Doctor · Ward</title>
+<meta name="description" content="A free cloud agent that checks websites every night, traces problems to the source code and files GitHub issues.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f7c74'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="cross" aria-hidden="true"></span>
+    <div>
+      <h1>Site Doctor</h1>
+      <p>Night rounds for websites · a free cloud agent</p>
+    </div>
+  </div>
+  <div class="round">
+    <div><span class="k">Last round</span><b id="lastRound">–</b></div>
+    <div><span class="k">Next round</span><b id="nextRound">–</b></div>
+    <div><span class="k">On duty</span><b id="doctor">–</b></div>
+  </div>
+  <nav class="actions">
+    <a id="issuesLink" class="btn" target="_blank" rel="noopener">Open problems ↗</a>
+    <a id="runLink" class="btn ghost" target="_blank" rel="noopener">Run a round now ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="census" id="census" aria-label="Ward summary"></section>
+  <section class="ward" id="ward" aria-label="Websites"></section>
+  <p class="load-msg" id="loadMsg">Fetching the latest chart…</p>
+
+  <section class="how">
+    <h2>How a round works</h2>
+    <ol class="steps">
+      <li><b>Wake</b><span>GitHub Actions starts the round every morning at 08:00 IST.</span></li>
+      <li><b>Examine</b><span>Headless Chrome opens every page like a visitor, on a laptop screen and a phone.</span></li>
+      <li><b>Trace</b><span>Each problem is searched for in the site's GitHub repo, down to the file and line.</span></li>
+      <li><b>Diagnose</b><span>An AI agent (free GitHub Models) investigates with tools and explains the cause and fix. Rules decide what's wrong; the AI only explains.</span></li>
+      <li><b>Treat</b><span>One GitHub issue per problem. It updates while the problem lasts and closes itself when it's fixed.</span></li>
+      <li><b>Chart</b><span>Results are saved to the repo, and this page reads them. Running cost: <b>₹0</b>.</span></li>
+    </ol>
+  </section>
+</main>
+
+<div class="chart-wrap" id="chartWrap" hidden>
+  <div class="scrim" data-close></div>
+  <article class="clipboard" id="chart" role="dialog" aria-modal="true" aria-labelledby="chartTitle"></article>
+</div>
+
+<footer>Site Doctor · Built by <a href="https://shahid-firdous.vercel.app">Shahid Firdous</a> · <a id="repoLink" target="_blank" rel="noopener">Source</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

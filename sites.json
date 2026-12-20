@@ -1,0 +1,13 @@
+{
+  "schedule": "Every day at 08:00 IST (02:30 UTC)",
+  "maxPages": 8,
+  "dashboard": "",
+  "sites": [
+    { "name": "Kashmir Solar Power", "slug": "solar", "url": "https://gowher-solar-panel.vercel.app", "repo": "shahid0998/gowher-solar-panel", "client": true },
+    { "name": "BuildX Structural Engineering", "slug": "buildx", "url": "https://build-x-indian-structural-engineeri.vercel.app", "repo": "shahid0998/BuildX-Indian-Structural-Engineerin", "client": true },
+    { "name": "Dietrus Kashmiri Honey", "slug": "dietrus", "url": "https://honeywebsite2-main.vercel.app", "repo": "shahid0998/honey.website2" },
+    { "name": "Ascend Coaching Centre", "slug": "ascend", "url": "https://ascend-website-kohl.vercel.app", "repo": "shahid0998/Acend-website" },
+    { "name": "Portfolio", "slug": "portfolio", "url": "https://shahid-firdous.vercel.app", "repo": "shahid0998/MY-Portfolio" },
+    { "name": "Scope Creep Radar", "slug": "scope-radar", "url": "https://scope-creep-radar-jet.vercel.app", "repo": "shahid0998/-scope-creep-radar" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "site-doctor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A free cloud agent that checks websites every night, traces problems to the source code and files GitHub issues.",
+  "scripts": { "round": "node src/run.js" },
+  "engines": { "node": ">=22" }
+}
