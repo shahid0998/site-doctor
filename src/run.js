@@ -19,6 +19,7 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-
 const runAt = new Date().toISOString();
 const grids = readJson('grids.json', {});
 const history = readJson('history.json', {});
+const previous = readJson('latest.json', null);
 const log = (...a) => console.log(...a);
 
 const PAGE_LIKE = /(\/|\.html?|\/[^./]+)$/i;
@@ -70,8 +71,12 @@ async function examineSite(browser, site) {
 
   const sc = score(findings), st = status(sc, findings);
   log(`  score ${sc} (${st}) · ${findings.length} findings · thinking…`);
-  const diagnosis = await diagnose(site, findings, repo);
-  log(`  diagnosed by ${diagnosis.by}${diagnosis.trace?.length ? ` after ${diagnosis.trace.length} tool calls` : ''}`);
+  // the AI only sees what's new: if the same problems were diagnosed last round, keep those notes
+  const prevR = previous?.results?.find((x) => x.site?.slug === slug);
+  const ids = (list) => list.filter((f) => f.severity !== 'info').map((f) => f.id).sort().join(',');
+  const reuse = prevR && prevR.diagnosis?.by && !['rules', 'none'].includes(prevR.diagnosis.by) && ids(prevR.findings) === ids(findings) && ids(findings);
+  const diagnosis = reuse ? { ...prevR.diagnosis, reused: prevR.diagnosis.reused || previous.runAt } : await diagnose(site, findings, repo);
+  log(`  diagnosed by ${diagnosis.by}${diagnosis.reused ? ' (same problems as before: notes kept)' : ''}${diagnosis.trace?.length ? ` after ${diagnosis.trace.length} tool calls` : ''}`);
 
   // screenshots: keep the previous one only when something actually changed (saves repo space)
   const shot = (name, buf) => {

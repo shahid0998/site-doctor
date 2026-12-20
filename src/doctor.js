@@ -1,10 +1,14 @@
-// The doctor: an AI agent (free GitHub Models) that investigates the findings with tools
-// and writes the diagnosis. Rules decide WHAT is wrong; the agent explains WHY and HOW to fix it.
-// If the model is unavailable or rate-limited, a rules-only doctor writes the notes instead.
+// The doctor: an AI agent that investigates the findings with tools and writes the diagnosis.
+// Rules decide WHAT is wrong; the agent explains WHY and HOW to fix it.
+// By default the AI is a small open model running on the same machine with Ollama (free, no key,
+// no account). Any OpenAI-compatible endpoint works: set DOCTOR_URL, DOCTOR_MODELS and DOCTOR_KEY.
+// If no model answers, a rules-only doctor writes the notes instead.
 
-const ENDPOINT = process.env.MODELS_URL || 'https://models.github.ai/inference/chat/completions';
-const PREFERRED = (process.env.DOCTOR_MODELS || 'openai/gpt-4.1-mini,openai/gpt-4o-mini,openai/gpt-4.1,openai/gpt-4o').split(',');
-const MAX_STEPS = 7;
+const ENDPOINT = process.env.DOCTOR_URL || 'http://127.0.0.1:11434/v1/chat/completions';
+const PREFERRED = (process.env.DOCTOR_MODELS || 'qwen2.5:3b').split(',').map((s) => s.trim()).filter(Boolean);
+const KEY = process.env.DOCTOR_KEY || '';
+const MAX_STEPS = Number(process.env.DOCTOR_STEPS) || 5;
+const TIMEOUT = 300000; // a small model on a CPU is slow: give each answer up to 5 minutes
 let chosenModel = null, modelDead = false;
 export const doctorLog = []; // why the AI was or wasn't used: saved with the round
 
@@ -35,11 +39,15 @@ Rules: never invent problems that are not in the findings. Be specific and short
 Only propose "edits" when you read the exact text in a file and are confident; "find" must be copied character-for-character.
 Use at most ${MAX_STEPS - 1} tool calls before submitting.`;
 
-async function chat(token, body) {
-  const r = await fetch(ENDPOINT, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
-  const text = await r.text();
-  if (!r.ok) { const e = new Error(`models ${r.status}: ${text.slice(0, 200)}`); e.status = r.status; throw e; }
-  return JSON.parse(text);
+async function chat(_, body) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TIMEOUT);
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', signal: ctl.signal, headers: { ...(KEY ? { authorization: `Bearer ${KEY}` } : {}), 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
+    const text = await r.text();
+    if (!r.ok) { const e = new Error(`model ${r.status}: ${text.slice(0, 200)}`); e.status = r.status; throw e; }
+    try { return JSON.parse(text); } catch { throw new Error(`not a chat API answer: ${text.slice(0, 80)}`); }
+  } catch (e) { if (e.name === 'AbortError') throw new Error('model timed out'); throw e; }
+  finally { clearTimeout(t); }
 }
 
 async function pickModel(token) {
@@ -51,7 +59,7 @@ async function pickModel(token) {
   modelDead = true; return null;
 }
 
-const clip = (s, n = 2500) => (s.length > n ? s.slice(0, n) + `\n…(${s.length - n} more chars)` : s);
+const clip = (s, n = 1800) => (s.length > n ? s.slice(0, n) + `\n…(${s.length - n} more chars)` : s);
 
 async function runTool(name, args, { repo, site }) {
   try {
@@ -90,11 +98,11 @@ async function verifyEdits(items, repo) {
 export async function diagnose(site, findings, repo) {
   const serious = findings.filter((f) => f.severity !== 'info');
   if (!serious.length) return { by: 'rules', summary: 'Healthy: no problems a visitor would notice.', note_for_owner: 'Your website checked out fine today. Nothing to do.', items: [] };
-  const token = process.env.GITHUB_TOKEN;
-  const model = token && process.env.DOCTOR_AI !== 'off' ? await pickModel(token) : null;
-  if (!model) { if (!token) doctorLog.push('no GITHUB_TOKEN'); return rulesDoctor(site, serious); }
+  const token = null;
+  const model = process.env.DOCTOR_AI !== 'off' ? await pickModel(token) : null;
+  if (!model) return rulesDoctor(site, serious);
 
-  const brief = serious.slice(0, 14).map((f) => ({ id: f.id, severity: f.severity, title: f.title, detail: clip(f.detail, 300), page: f.page, where: (f.where || []).map((w) => `${w.path}:${w.line}`) }));
+  const brief = serious.slice(0, 8).map((f) => ({ id: f.id, severity: f.severity, title: f.title, detail: clip(f.detail, 300), page: f.page, where: (f.where || []).map((w) => `${w.path}:${w.line}`) }));
   const messages = [
     { role: 'system', content: SYSTEM },
     { role: 'user', content: `Site: ${site.name} (${site.url})\nRepo: ${site.repo || 'none'}\nFINDINGS:\n${JSON.stringify(brief, null, 1)}` },
@@ -103,7 +111,7 @@ export async function diagnose(site, findings, repo) {
   try {
     for (let step = 0; step < MAX_STEPS; step++) {
       const last = step === MAX_STEPS - 1;
-      const res = await chat(token, { model, messages, tools: TOOLS, tool_choice: last ? { type: 'function', function: { name: 'submit_diagnosis' } } : 'auto', temperature: 0.2, max_tokens: 1800 });
+      const res = await chat(token, { model, messages, tools: TOOLS, tool_choice: last ? { type: 'function', function: { name: 'submit_diagnosis' } } : 'auto', temperature: 0.2, max_tokens: 1400 });
       const msg = res.choices[0].message;
       messages.push({ role: 'assistant', content: msg.content || '', ...(msg.tool_calls ? { tool_calls: msg.tool_calls } : {}) });
       if (!msg.tool_calls?.length) { messages.push({ role: 'user', content: 'Please call submit_diagnosis now.' }); continue; }
@@ -123,7 +131,7 @@ export async function diagnose(site, findings, repo) {
     }
   } catch (e) {
     console.log(`  doctor AI failed for ${site.name}: ${e.message.slice(0, 160)}`); doctorLog.push(`${site.name}: ${e.message.slice(0, 300)}`);
-    if (e.status === 429) modelDead = true; // daily free limit reached: rules for the rest of the round
+    if (e.status === 429 || /timed out/.test(e.message)) modelDead = true; // limit reached or too slow: rules for the rest of the round
   }
   return { ...rulesDoctor(site, serious), trace };
 }

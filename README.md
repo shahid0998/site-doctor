@@ -1,8 +1,8 @@
 # 🩺 Site Doctor
 
-**A free cloud agent that does a night round of your websites.** Every morning it opens each site in a real browser, finds what's broken, traces each problem to the file and line in the site's GitHub repo, asks an AI agent to explain the cause and the fix, and files one GitHub issue per problem. The issue **closes itself** when the problem is gone.
+**A free cloud agent that does a night round of your websites.** Every morning it opens each site in a real browser, finds what's broken, traces each problem to the file and line in the site's GitHub repo, asks an AI agent running on the same machine to explain the cause and the fix, and files one GitHub issue per problem. The issue **closes itself** when the problem is gone.
 
-Running cost: **₹0**. It runs on GitHub Actions (free on public repos), uses the free GitHub Models AI through the built-in token, and needs no server, database, API key or card.
+Running cost: **₹0**. It runs on GitHub Actions (free on public repos). The AI is a small open model (Qwen 2.5, 3B, quantized) running on the same GitHub server with [Ollama](https://ollama.com), so there's no AI service, API key, account or card to depend on. No server or database either.
 
 **Dashboard:** a hospital ward where each website is a patient on a bedside monitor. Click a bed for its chart: the doctor's note, vital signs with trends, screenshots (desktop, phone, and before the last change), every problem with the source code that causes it, and suggested fixes.
 
@@ -28,7 +28,9 @@ Running cost: **₹0**. It runs on GitHub Actions (free on public repos), uses t
 - `fetch_url`: look at a page on the live site
 - `submit_diagnosis`: explain each finding (what visitors experience, the cause with `file:line`, the fix) and optionally propose exact edits
 
-Every proposed edit is checked against the real file: the text to replace must appear exactly once, otherwise the edit is dropped. If the free AI is unavailable or its daily limit is reached, a rules-only doctor writes the notes instead, so a round never fails because of the AI.
+Every proposed edit is checked against the real file: the text to replace must appear exactly once, otherwise the edit is dropped. The model runs on a CPU, so it is slow. To keep rounds short, it only sees **new** problems: when a site has the same problems as last round, yesterday's diagnosis is kept. If the model fails to start or answer, a rules-only doctor writes the notes instead, so a round never fails because of the AI.
+
+Any OpenAI-compatible endpoint can replace it: set `DOCTOR_URL`, `DOCTOR_MODELS` and `DOCTOR_KEY`. *(The first version used GitHub Models, which GitHub retired on 30 July 2026. Running the model locally means no provider can switch it off.)*
 
 ## Set it up for your own sites
 
@@ -44,7 +46,7 @@ Run locally (Node 22 and Chrome or Edge): `node src/run.js` or `node src/run.js 
 
 ## Good to know
 
-- Free limits can change. GitHub Models is rate-limited for prototyping, and the doctor falls back to rules when it hits a limit.
+- The first round downloads the model (~2 GB); after that it's cached between rounds.
 - GitHub turns off scheduled workflows in public repos after 60 days without activity. The daily `data/` commit counts as activity.
 - Don't put private data in this repo: it's public.
 - Times are measured from GitHub's servers, not from where your visitors are.

@@ -11,7 +11,6 @@ on:
 permissions:
   contents: write   # save the health chart (data/) back to the repo
   issues: write     # one issue per problem, closed when fixed
-  models: read      # the free GitHub Models AI, via the built-in token
 
 concurrency:
   group: site-doctor
@@ -20,13 +19,30 @@ concurrency:
 jobs:
   round:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
+    env:
+      DOCTOR_MODELS: qwen2.5:3b   # small open model, runs on this machine's CPU
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Cache the doctor's brain (the AI model, ~2 GB)
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-${{ env.DOCTOR_MODELS }}-v1
+
+      - name: Start the local AI (Ollama)
+        continue-on-error: true   # no AI? the rules engine writes the notes instead
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama 2>/dev/null || true
+          OLLAMA_MODELS=$HOME/.ollama/models OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_KEEP_ALIVE=1h nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 1; done
+          OLLAMA_MODELS=$HOME/.ollama/models ollama pull "$DOCTOR_MODELS"
 
       - name: Examine every site
         run: node src/run.js
@@ -44,3 +60,7 @@ jobs:
           git commit -m "Round $(date -u +%F): health chart"
           git pull --rebase --quiet
           git push
+
+      - name: AI server log
+        if: always()
+        run: tail -n 40 /tmp/ollama.log || true
