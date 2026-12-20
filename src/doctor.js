@@ -5,7 +5,7 @@
 // If no model answers, a rules-only doctor writes the notes instead.
 
 const ENDPOINT = process.env.DOCTOR_URL || 'http://127.0.0.1:11434/v1/chat/completions';
-const PREFERRED = (process.env.DOCTOR_MODELS || 'qwen2.5:3b').split(',').map((s) => s.trim()).filter(Boolean);
+export const PREFERRED = (process.env.DOCTOR_MODELS || 'qwen2.5:7b').split(',').map((s) => s.trim()).filter(Boolean);
 const KEY = process.env.DOCTOR_KEY || '';
 const MAX_STEPS = Number(process.env.DOCTOR_STEPS) || 5;
 const TIMEOUT = 300000; // a small model on a CPU is slow: give each answer up to 5 minutes
@@ -120,9 +120,16 @@ export async function diagnose(site, findings, repo) {
         if (call.function.name === 'submit_diagnosis') {
           const known = new Set(serious.map((f) => f.id));
           const items = await verifyEdits((args.items || []).filter((i) => known.has(i.finding_id)), repo);
-          const fallback = rulesDoctor(site, serious).items; // fill anything the model skipped
-          for (const f of fallback) if (!items.some((i) => i.finding_id === f.finding_id)) items.push(f);
-          return { by: model, summary: args.summary || '', note_for_owner: args.note_for_owner || '', items, trace };
+          const rules = rulesDoctor(site, serious);
+          // quality guard: small models sometimes leave fields empty or paste a tool call as text
+          const bad = (s) => typeof s !== 'string' || s.trim().length < 12 || /\b(search_code|read_file|list_files|fetch_url|submit_diagnosis)\b|\w+\(\w+=/.test(s);
+          let patched = 0;
+          for (const it of items) {
+            const r = rules.items.find((x) => x.finding_id === it.finding_id);
+            for (const k of ['explanation', 'cause', 'fix']) if (bad(it[k])) { it[k] = r[k]; patched++; }
+          }
+          for (const f of rules.items) if (!items.some((i) => i.finding_id === f.finding_id)) { items.push(f); patched++; }
+          return { by: model, summary: bad(args.summary) ? rules.summary : args.summary, note_for_owner: bad(args.note_for_owner) ? rules.note_for_owner : args.note_for_owner, items, trace, patched };
         }
         const out = clip(await runTool(call.function.name, args, { repo, site }));
         trace.push({ tool: call.function.name, args, chars: out.length });

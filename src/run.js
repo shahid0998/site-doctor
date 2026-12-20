@@ -6,7 +6,7 @@ import { launch, visit } from './browser.js';
 import { examine, sslDays, http, score, status, fp } from './checks.js';
 import { grid, visualChange } from './png.js';
 import { Repo } from './repo.js';
-import { diagnose, doctorLog } from './doctor.js';
+import { diagnose, doctorLog, PREFERRED } from './doctor.js';
 import { syncIssues, openFixPr } from './github.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -74,7 +74,7 @@ async function examineSite(browser, site) {
   // the AI only sees what's new: if the same problems were diagnosed last round, keep those notes
   const prevR = previous?.results?.find((x) => x.site?.slug === slug);
   const ids = (list) => list.filter((f) => f.severity !== 'info').map((f) => f.id).sort().join(',');
-  const reuse = prevR && prevR.diagnosis?.by && !['rules', 'none'].includes(prevR.diagnosis.by) && ids(prevR.findings) === ids(findings) && ids(findings);
+  const reuse = prevR && PREFERRED.includes(prevR.diagnosis?.by) && ids(prevR.findings) === ids(findings) && ids(findings);
   const diagnosis = reuse ? { ...prevR.diagnosis, reused: prevR.diagnosis.reused || previous.runAt } : await diagnose(site, findings, repo);
   log(`  diagnosed by ${diagnosis.by}${diagnosis.reused ? ' (same problems as before: notes kept)' : ''}${diagnosis.trace?.length ? ` after ${diagnosis.trace.length} tool calls` : ''}`);
 
