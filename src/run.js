@@ -6,7 +6,7 @@ import { launch, visit } from './browser.js';
 import { examine, sslDays, http, score, status, fp } from './checks.js';
 import { grid, visualChange } from './png.js';
 import { Repo } from './repo.js';
-import { diagnose } from './doctor.js';
+import { diagnose, doctorLog } from './doctor.js';
 import { syncIssues, openFixPr } from './github.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -125,7 +125,7 @@ if (process.env.FIX_TOKEN) for (const r of results) {
 
 // save the chart
 const model = results.map((r) => r.diagnosis?.by).find((b) => b && b !== 'rules' && b !== 'none') || 'rules';
-const latest = { runAt, durationMs: Date.now() - t0, schedule: config.schedule, doctor: model, issues, repo: repo || config.repo || '', results };
+const latest = { runAt, durationMs: Date.now() - t0, schedule: config.schedule, doctor: model, doctorLog: [...new Set(doctorLog)].slice(0, 10), issues, repo: repo || config.repo || '', results };
 if (!only) {
   for (const r of results) {
     if (!r.checked && r.score === null) continue;

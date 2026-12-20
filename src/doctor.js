@@ -6,6 +6,7 @@ const ENDPOINT = process.env.MODELS_URL || 'https://models.github.ai/inference/c
 const PREFERRED = (process.env.DOCTOR_MODELS || 'openai/gpt-4.1-mini,openai/gpt-4o-mini,openai/gpt-4.1,openai/gpt-4o').split(',');
 const MAX_STEPS = 7;
 let chosenModel = null, modelDead = false;
+export const doctorLog = []; // why the AI was or wasn't used: saved with the round
 
 const TOOLS = [
   { name: 'search_code', description: 'Search the site\'s source code for a piece of text. Returns up to 10 "path:line: text" matches.', parameters: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] } },
@@ -45,7 +46,7 @@ async function pickModel(token) {
   if (chosenModel || modelDead) return chosenModel;
   for (const m of PREFERRED) {
     try { await chat(token, { model: m, messages: [{ role: 'user', content: 'Reply with OK.' }], max_tokens: 5 }); chosenModel = m; return m; }
-    catch (e) { console.log(`  model ${m} unavailable: ${e.message.slice(0, 120)}`); if (e.status === 401 || e.status === 403) break; }
+    catch (e) { console.log(`  model ${m} unavailable: ${e.message.slice(0, 120)}`); doctorLog.push(`${m}: ${e.message.slice(0, 300)}`); if (e.status === 401 || e.status === 403) break; }
   }
   modelDead = true; return null;
 }
@@ -91,7 +92,7 @@ export async function diagnose(site, findings, repo) {
   if (!serious.length) return { by: 'rules', summary: 'Healthy: no problems a visitor would notice.', note_for_owner: 'Your website checked out fine today. Nothing to do.', items: [] };
   const token = process.env.GITHUB_TOKEN;
   const model = token && process.env.DOCTOR_AI !== 'off' ? await pickModel(token) : null;
-  if (!model) return rulesDoctor(site, serious);
+  if (!model) { if (!token) doctorLog.push('no GITHUB_TOKEN'); return rulesDoctor(site, serious); }
 
   const brief = serious.slice(0, 14).map((f) => ({ id: f.id, severity: f.severity, title: f.title, detail: clip(f.detail, 300), page: f.page, where: (f.where || []).map((w) => `${w.path}:${w.line}`) }));
   const messages = [
@@ -121,7 +122,7 @@ export async function diagnose(site, findings, repo) {
       }
     }
   } catch (e) {
-    console.log(`  doctor AI failed for ${site.name}: ${e.message.slice(0, 160)}`);
+    console.log(`  doctor AI failed for ${site.name}: ${e.message.slice(0, 160)}`); doctorLog.push(`${site.name}: ${e.message.slice(0, 300)}`);
     if (e.status === 429) modelDead = true; // daily free limit reached: rules for the rest of the round
   }
   return { ...rulesDoctor(site, serious), trace };

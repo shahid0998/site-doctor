@@ -19,7 +19,8 @@ export async function launch() {
   if (!bin) throw new Error('No Chrome or Edge found. Set CHROME_PATH.');
   const profile = mkdtempSync(join(tmpdir(), 'sitedoctor-'));
   const args = ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
-    '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--disable-extensions',
+    '--no-default-browser-check', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', // software WebGL: servers have no GPU
+    '--hide-scrollbars', '--mute-audio', '--disable-extensions',
     ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), 'about:blank'];
   const proc = spawn(bin, args, { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((resolve, reject) => {

@@ -103,7 +103,7 @@ export async function examine(site, { visits, mobile, ssl, httpRedirect, robots,
   for (const [src, i] of brokenImgs) add('major', 'images', `Broken image: ${short(src)}`, `An image on ${i.page} does not display (${src}).`, { key: 'img-' + src, page: i.page, needle: i.attr || needleFor(src, origin) });
 
   // JavaScript errors
-  for (const e of errs.values()) add('major', 'errors', `JavaScript error: ${e.text.split('\n')[0].slice(0, 90)}`, `On ${e.page}: ${e.text}`, { key: 'js-' + e.text.slice(0, 80), page: e.page, evidence: { source: e.url, line: e.line } });
+  for (const e of errs.values()) if (/WebGL context|creating WebGL|WebGL.*(not supported|unavailable)/i.test(e.text)) add('info', 'errors', '3D graphics could not start on the test server', `Visitors without 3D graphics (old phones, some office PCs) see the same: ${e.text.split('\n')[0].slice(0, 160)}. Worth having a fallback.`, { key: 'webgl', page: e.page }); else add('major', 'errors', `JavaScript error: ${e.text.split('\n')[0].slice(0, 90)}`, `On ${e.page}: ${e.text}`, { key: 'js-' + e.text.slice(0, 80), page: e.page, evidence: { source: e.url, line: e.line } });
 
   // links: internal ones not visited + all external ones
   const visited = new Set(okVisits.map((v) => strip(v.url)));
