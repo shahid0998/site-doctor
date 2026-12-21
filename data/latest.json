@@ -1,13 +1,13 @@
 {
- "runAt": "2026-12-20T23:34:58.102Z",
- "durationMs": 609308,
+ "runAt": "2026-12-21T09:25:33.480Z",
+ "durationMs": 176873,
  "schedule": "Every day at 08:00 IST (02:30 UTC)",
  "doctor": "qwen2.5:7b",
  "doctorLog": [],
  "issues": {
   "created": 0,
-  "updated": 7,
-  "closed": 1
+  "updated": 0,
+  "closed": 0
  },
  "repo": "shahid0998/site-doctor",
  "results": [
@@ -22,70 +22,70 @@
    "checked": true,
    "score": 98,
    "status": "stable",
-   "ms": 69999,
+   "ms": 61832,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 294,
-    "loadMs": 3781,
+    "ttfbMs": 205,
+    "loadMs": 3433,
     "weightKB": 1406,
-    "requests": 160,
+    "requests": 177,
     "sslDays": 39,
     "sslIssuer": "Google Trust Services",
     "pages": 7,
     "linksChecked": 0,
     "consoleErrors": 0,
     "visualChange": null,
-    "selfMotion": 23.4,
+    "selfMotion": 10,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://gowher-solar-panel.vercel.app",
      "status": 200,
-     "loadMs": 3781,
+     "loadMs": 3433,
      "weightKB": 1406,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/why-solar",
      "status": 200,
-     "loadMs": 335,
+     "loadMs": 251,
      "weightKB": 605,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/services",
      "status": 200,
-     "loadMs": 707,
+     "loadMs": 223,
      "weightKB": 1552,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/projects",
      "status": 200,
-     "loadMs": 327,
+     "loadMs": 214,
      "weightKB": 2199,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/calculator",
      "status": 200,
-     "loadMs": 317,
+     "loadMs": 235,
      "weightKB": 607,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/about",
      "status": 200,
-     "loadMs": 305,
+     "loadMs": 215,
      "weightKB": 849,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/contact",
      "status": 200,
-     "loadMs": 720,
+     "loadMs": 642,
      "weightKB": 523,
      "errors": 0
     }
@@ -164,12 +164,12 @@
    "checked": true,
    "score": 88,
    "status": "stable",
-   "ms": 184364,
+   "ms": 14681,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 197,
-    "loadMs": 605,
+    "ttfbMs": 49,
+    "loadMs": 455,
     "weightKB": 2062,
     "requests": 7,
     "sslDays": 39,
@@ -185,7 +185,7 @@
     {
      "url": "https://build-x-indian-structural-engineeri.vercel.app",
      "status": 200,
-     "loadMs": 605,
+     "loadMs": 455,
      "weightKB": 2062,
      "errors": 0
     }
@@ -237,6 +237,15 @@
       "number": 1,
       "url": "https://github.com/shahid0998/site-doctor/issues/1"
      }
+    },
+    {
+     "id": "2fe4bf91b6c3",
+     "severity": "info",
+     "category": "links",
+     "title": "Couldn't verify link: indianstructuralengineering",
+     "detail": "https://www.instagram.com/indianstructuralengineering?igsh=ZmtxMm9nbWtqaDg1 blocks automatic checks (HTTP 429). Probably fine, but check it by hand.",
+     "key": "blocked-https://www.instagram.com/indianstructuralengineering?igsh=ZmtxMm9nbWtqaDg1",
+     "page": "https://build-x-indian-structural-engineeri.vercel.app"
     },
     {
      "id": "537556f015e3",
@@ -407,7 +416,8 @@
       "chars": 145
      }
     ],
-    "patched": 1
+    "patched": 1,
+    "reused": "2026-12-20T23:34:58.102Z"
    },
    "shots": {
     "desktop": "shots/buildx.jpg",
@@ -425,12 +435,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 159995,
+   "ms": 39249,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 228,
-    "loadMs": 638,
+    "ttfbMs": 301,
+    "loadMs": 710,
     "weightKB": 1628,
     "requests": 21,
     "sslDays": 39,
@@ -446,35 +456,35 @@
     {
      "url": "https://honeywebsite2-main.vercel.app",
      "status": 200,
-     "loadMs": 638,
+     "loadMs": 710,
      "weightKB": 1628,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/index.html",
      "status": 200,
-     "loadMs": 405,
+     "loadMs": 339,
      "weightKB": 1113,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/products.html",
      "status": 200,
-     "loadMs": 313,
+     "loadMs": 322,
      "weightKB": 1411,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/about.html",
      "status": 200,
-     "loadMs": 317,
+     "loadMs": 325,
      "weightKB": 797,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/contact.html",
      "status": 200,
-     "loadMs": 878,
+     "loadMs": 718,
      "weightKB": 478,
      "errors": 0
     }
@@ -595,7 +605,8 @@
       "chars": 432
      }
     ],
-    "patched": 0
+    "patched": 0,
+    "reused": "2026-12-20T23:34:58.102Z"
    },
    "shots": {
     "desktop": "shots/dietrus.jpg",
@@ -613,12 +624,12 @@
    "checked": true,
    "score": 98,
    "status": "stable",
-   "ms": 16947,
+   "ms": 14158,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 207,
-    "loadMs": 616,
+    "ttfbMs": 198,
+    "loadMs": 504,
     "weightKB": 174,
     "requests": 12,
     "sslDays": 39,
@@ -626,15 +637,15 @@
     "pages": 1,
     "linksChecked": 1,
     "consoleErrors": 0,
-    "visualChange": 0.4,
-    "selfMotion": 0.8,
+    "visualChange": 4.3,
+    "selfMotion": 0,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://ascend-website-kohl.vercel.app",
      "status": 200,
-     "loadMs": 616,
+     "loadMs": 504,
      "weightKB": 174,
      "errors": 0
     }
@@ -721,20 +732,20 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 86062,
+   "ms": 19358,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 238,
-    "loadMs": 1148,
+    "ttfbMs": 356,
+    "loadMs": 966,
     "weightKB": 1479,
     "requests": 16,
     "sslDays": 39,
     "sslIssuer": "Google Trust Services",
     "pages": 4,
-    "linksChecked": 12,
+    "linksChecked": 14,
     "consoleErrors": 0,
-    "visualChange": 3.2,
+    "visualChange": 2.8,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -742,28 +753,28 @@
     {
      "url": "https://shahid-firdous.vercel.app",
      "status": 200,
-     "loadMs": 1148,
+     "loadMs": 966,
      "weightKB": 1479,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/projects",
      "status": 200,
-     "loadMs": 622,
-     "weightKB": 2083,
+     "loadMs": 440,
+     "weightKB": 2410,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/about",
      "status": 200,
-     "loadMs": 501,
+     "loadMs": 437,
      "weightKB": 1480,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/contact",
      "status": 200,
-     "loadMs": 300,
+     "loadMs": 448,
      "weightKB": 1477,
      "errors": 0
     }
@@ -877,7 +888,8 @@
       "chars": 583
      }
     ],
-    "patched": 0
+    "patched": 0,
+    "reused": "2026-12-20T23:34:58.102Z"
    },
    "shots": {
     "desktop": "shots/portfolio.jpg",
@@ -895,12 +907,12 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 77213,
+   "ms": 15146,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 109,
-    "loadMs": 523,
+    "ttfbMs": 51,
+    "loadMs": 556,
     "weightKB": 287,
     "requests": 19,
     "sslDays": 39,
@@ -909,14 +921,14 @@
     "linksChecked": 2,
     "consoleErrors": 0,
     "visualChange": 0.6,
-    "selfMotion": 0.5,
+    "selfMotion": 0.8,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://scope-creep-radar-jet.vercel.app",
      "status": 200,
-     "loadMs": 523,
+     "loadMs": 556,
      "weightKB": 287,
      "errors": 0
     }
@@ -1024,7 +1036,8 @@
       "chars": 599
      }
     ],
-    "patched": 0
+    "patched": 0,
+    "reused": "2026-12-20T23:34:58.102Z"
    },
    "shots": {
     "desktop": "shots/scope-radar.jpg",
