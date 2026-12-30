@@ -1,13 +1,13 @@
 {
- "runAt": "2026-12-29T09:52:36.450Z",
- "durationMs": 189079,
+ "runAt": "2026-12-30T09:43:08.267Z",
+ "durationMs": 175791,
  "schedule": "Every day at 08:00 IST (02:30 UTC)",
  "doctor": "qwen2.5:7b",
  "doctorLog": [],
  "issues": {
   "created": 0,
-  "updated": 1,
-  "closed": 0
+  "updated": 0,
+  "closed": 1
  },
  "repo": "shahid0998/site-doctor",
  "results": [
@@ -20,72 +20,72 @@
     "client": true
    },
    "checked": true,
-   "score": 96,
+   "score": 98,
    "status": "stable",
-   "ms": 69661,
+   "ms": 68014,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 138,
-    "loadMs": 4209,
-    "weightKB": 1912,
+    "ttfbMs": 223,
+    "loadMs": 3344,
+    "weightKB": 1406,
     "requests": 159,
-    "sslDays": 31,
+    "sslDays": 89,
     "sslIssuer": "Google Trust Services",
     "pages": 7,
     "linksChecked": 0,
     "consoleErrors": 0,
     "visualChange": null,
-    "selfMotion": 28.9,
+    "selfMotion": 8.1,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://gowher-solar-panel.vercel.app",
      "status": 200,
-     "loadMs": 4209,
-     "weightKB": 1912,
+     "loadMs": 3344,
+     "weightKB": 1406,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/why-solar",
      "status": 200,
-     "loadMs": 316,
+     "loadMs": 251,
      "weightKB": 605,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/services",
      "status": 200,
-     "loadMs": 268,
+     "loadMs": 353,
      "weightKB": 1552,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/projects",
      "status": 200,
-     "loadMs": 261,
-     "weightKB": 2189,
+     "loadMs": 336,
+     "weightKB": 2199,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/calculator",
      "status": 200,
-     "loadMs": 261,
+     "loadMs": 316,
      "weightKB": 607,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/about",
      "status": 200,
-     "loadMs": 277,
-     "weightKB": 850,
+     "loadMs": 235,
+     "weightKB": 849,
      "errors": 0
     },
     {
      "url": "https://gowher-solar-panel.vercel.app/contact",
      "status": 200,
-     "loadMs": 658,
+     "loadMs": 730,
      "weightKB": 523,
      "errors": 0
     }
@@ -101,47 +101,6 @@
     ]
    },
    "findings": [
-    {
-     "id": "911c9d75b998",
-     "severity": "minor",
-     "category": "speed",
-     "title": "Home page weighs 1.9 MB",
-     "detail": "159 requests. Smaller images would make it faster on mobile data.",
-     "key": "weight",
-     "evidence": {
-      "biggest": [
-       {
-        "url": "https://gowher-solar-panel.vercel.app/assets/house-day-BHoGmQpV.jpg",
-        "kb": 352,
-        "type": "Image"
-       },
-       {
-        "url": "https://gowher-solar-panel.vercel.app/assets/installation-team-DYivibL7.jpg",
-        "kb": 341,
-        "type": "Image"
-       },
-       {
-        "url": "https://gowher-solar-panel.vercel.app/assets/kashmir-solar-logo-BmmXUedC.png",
-        "kb": 245,
-        "type": "Image"
-       },
-       {
-        "url": "https://gowher-solar-panel.vercel.app/project2.jpg",
-        "kb": 200,
-        "type": "Image"
-       },
-       {
-        "url": "https://gowher-solar-panel.vercel.app/project3.jpg",
-        "kb": 159,
-        "type": "Image"
-       }
-      ]
-     },
-     "issue": {
-      "number": 13,
-      "url": "https://github.com/shahid0998/site-doctor/issues/13"
-     }
-    },
     {
      "id": "4a5a5fc5ed2d",
      "severity": "info",
@@ -183,21 +142,10 @@
     }
    ],
    "diagnosis": {
-    "by": "qwen2.5:7b",
-    "summary": "The site is mostly healthy, but the home page could be optimized for mobile data.",
-    "note_for_owner": "Hey there! Your site is doing great, but we can make it faster for mobile users by compressing images.",
-    "items": [
-     {
-      "finding_id": "911c9d75b998",
-      "explanation": "The page loads slowly, especially on mobile data.",
-      "cause": "Large images or too many files.",
-      "fix": "Resize images to the size they are shown at and convert them to WebP; lazy-load images below the fold.",
-      "edits": []
-     }
-    ],
-    "trace": [],
-    "patched": 1,
-    "reused": "2026-12-28T10:07:52.818Z"
+    "by": "rules",
+    "summary": "Healthy: no problems a visitor would notice.",
+    "note_for_owner": "Your website checked out fine today. Nothing to do.",
+    "items": []
    },
    "shots": {
     "desktop": "shots/solar.jpg",
@@ -216,15 +164,15 @@
    "checked": true,
    "score": 88,
    "status": "stable",
-   "ms": 14756,
+   "ms": 14874,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 42,
-    "loadMs": 252,
+    "ttfbMs": 62,
+    "loadMs": 267,
     "weightKB": 2062,
     "requests": 7,
-    "sslDays": 31,
+    "sslDays": 89,
     "sslIssuer": "Google Trust Services",
     "pages": 1,
     "linksChecked": 2,
@@ -237,7 +185,7 @@
     {
      "url": "https://build-x-indian-structural-engineeri.vercel.app",
      "status": 200,
-     "loadMs": 252,
+     "loadMs": 267,
      "weightKB": 2062,
      "errors": 0
     }
@@ -289,15 +237,6 @@
       "number": 1,
       "url": "https://github.com/shahid0998/site-doctor/issues/1"
      }
-    },
-    {
-     "id": "2fe4bf91b6c3",
-     "severity": "info",
-     "category": "links",
-     "title": "Couldn't verify link: indianstructuralengineering",
-     "detail": "https://www.instagram.com/indianstructuralengineering?igsh=ZmtxMm9nbWtqaDg1 blocks automatic checks (HTTP 429). Probably fine, but check it by hand.",
-     "key": "blocked-https://www.instagram.com/indianstructuralengineering?igsh=ZmtxMm9nbWtqaDg1",
-     "page": "https://build-x-indian-structural-engineeri.vercel.app"
     },
     {
      "id": "537556f015e3",
@@ -487,20 +426,20 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 38970,
+   "ms": 39378,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 147,
-    "loadMs": 453,
+    "ttfbMs": 62,
+    "loadMs": 370,
     "weightKB": 1628,
     "requests": 21,
-    "sslDays": 31,
+    "sslDays": 89,
     "sslIssuer": "Google Trust Services",
     "pages": 5,
     "linksChecked": 4,
     "consoleErrors": 0,
-    "visualChange": 0,
+    "visualChange": 0.4,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -508,35 +447,35 @@
     {
      "url": "https://honeywebsite2-main.vercel.app",
      "status": 200,
-     "loadMs": 453,
+     "loadMs": 370,
      "weightKB": 1628,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/index.html",
      "status": 200,
-     "loadMs": 336,
-     "weightKB": 1238,
+     "loadMs": 235,
+     "weightKB": 1113,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/products.html",
      "status": 200,
-     "loadMs": 227,
+     "loadMs": 233,
      "weightKB": 1411,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/about.html",
      "status": 200,
-     "loadMs": 264,
-     "weightKB": 797,
+     "loadMs": 315,
+     "weightKB": 796,
      "errors": 0
     },
     {
      "url": "https://honeywebsite2-main.vercel.app/contact.html",
      "status": 200,
-     "loadMs": 633,
+     "loadMs": 634,
      "weightKB": 478,
      "errors": 0
     }
@@ -676,28 +615,28 @@
    "checked": true,
    "score": 98,
    "status": "stable",
-   "ms": 16086,
+   "ms": 14345,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 76,
-    "loadMs": 288,
+    "ttfbMs": 343,
+    "loadMs": 651,
     "weightKB": 174,
     "requests": 12,
-    "sslDays": 31,
+    "sslDays": 89,
     "sslIssuer": "Google Trust Services",
     "pages": 1,
     "linksChecked": 1,
     "consoleErrors": 0,
-    "visualChange": 4.4,
-    "selfMotion": 0.5,
+    "visualChange": 0.7,
+    "selfMotion": 0.4,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://ascend-website-kohl.vercel.app",
      "status": 200,
-     "loadMs": 288,
+     "loadMs": 651,
      "weightKB": 174,
      "errors": 0
     }
@@ -784,20 +723,20 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 19781,
+   "ms": 19175,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 42,
-    "loadMs": 1155,
+    "ttfbMs": 176,
+    "loadMs": 985,
     "weightKB": 1479,
     "requests": 16,
-    "sslDays": 31,
+    "sslDays": 89,
     "sslIssuer": "Google Trust Services",
     "pages": 4,
     "linksChecked": 14,
     "consoleErrors": 0,
-    "visualChange": 2.7,
+    "visualChange": 2.9,
     "selfMotion": 0,
     "mobileOverflow": 0
    },
@@ -805,28 +744,28 @@
     {
      "url": "https://shahid-firdous.vercel.app",
      "status": 200,
-     "loadMs": 1155,
+     "loadMs": 985,
      "weightKB": 1479,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/projects",
      "status": 200,
-     "loadMs": 526,
+     "loadMs": 331,
      "weightKB": 2411,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/about",
      "status": 200,
-     "loadMs": 530,
+     "loadMs": 433,
      "weightKB": 1480,
      "errors": 0
     },
     {
      "url": "https://shahid-firdous.vercel.app/contact",
      "status": 200,
-     "loadMs": 552,
+     "loadMs": 473,
      "weightKB": 1477,
      "errors": 0
     }
@@ -959,28 +898,28 @@
    "checked": true,
    "score": 96,
    "status": "stable",
-   "ms": 17663,
+   "ms": 16217,
    "vitals": {
     "up": true,
     "httpStatus": 200,
-    "ttfbMs": 50,
-    "loadMs": 460,
+    "ttfbMs": 55,
+    "loadMs": 265,
     "weightKB": 287,
     "requests": 19,
-    "sslDays": 31,
+    "sslDays": 89,
     "sslIssuer": "Google Trust Services",
     "pages": 1,
     "linksChecked": 2,
     "consoleErrors": 0,
-    "visualChange": 0.3,
-    "selfMotion": 0.5,
+    "visualChange": 0.5,
+    "selfMotion": 0.6,
     "mobileOverflow": 0
    },
    "pages": [
     {
      "url": "https://scope-creep-radar-jet.vercel.app",
      "status": 200,
-     "loadMs": 460,
+     "loadMs": 265,
      "weightKB": 287,
      "errors": 0
     }
